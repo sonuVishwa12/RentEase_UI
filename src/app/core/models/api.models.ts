@@ -4,10 +4,12 @@ export interface AuthResponse {
   accessToken: string;
   tokenType: string;
   expiresIn: number;
-  userId: number;
-  name: string;
-  email: string;
-  role: RoleName;
+  user: {
+    id: number;
+    name: string;
+    email: string;
+    role: RoleName;
+  };
 }
 
 export interface ProfileResponse {
