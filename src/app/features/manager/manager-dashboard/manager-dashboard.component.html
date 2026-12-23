@@ -1,0 +1,24 @@
+<div class="dashboard">
+  <header class="dashboard-header">
+    <h2>Manager Dashboard</h2>
+    <button (click)="auth.logout()">Logout</button>
+  </header>
+
+  <section class="section">
+    <h3>Assigned Buildings ({{ buildings.length }})</h3>
+    <ul>
+      @for (b of buildings; track b.id) {
+        <li>#{{ b.id }} — <strong>{{ b.name }}</strong> ({{ b.location }})</li>
+      }
+    </ul>
+  </section>
+
+  <section class="section">
+    <h3>Tenants in Assigned Buildings ({{ tenants.length }})</h3>
+    <ul>
+      @for (t of tenants; track t.id) {
+        <li>{{ t.name }} ({{ t.email }}) — {{ t.buildingName }} / Room {{ t.roomNumber }}</li>
+      }
+    </ul>
+  </section>
+</div>
