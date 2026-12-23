@@ -1,0 +1,32 @@
+.dashboard {
+  padding: 24px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 12px;
+}
+
+.tenancy-card {
+  margin-top: 20px;
+  padding: 16px;
+  background: #f8f9fa;
+  border-radius: 6px;
+}
+
+.section {
+  margin-top: 20px;
+}
+
+.payment-item {
+  margin-bottom: 8px;
+}
+
+.pay-btn {
+  margin-left: 8px;
+}

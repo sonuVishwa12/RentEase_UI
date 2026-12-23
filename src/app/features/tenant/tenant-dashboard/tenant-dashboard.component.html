@@ -1,0 +1,28 @@
+<div class="dashboard">
+  <header class="dashboard-header">
+    <h2>Tenant Portal</h2>
+    <button (click)="auth.logout()">Logout</button>
+  </header>
+
+  @if (details) {
+    <section class="tenancy-card">
+      <h3>My Tenancy</h3>
+      <p><strong>Building:</strong> {{ details.tenancy.buildingName }} | <strong>Room:</strong> {{ details.tenancy.roomNumber }}</p>
+      <p><strong>Monthly Rent:</strong> {{ details.tenancy.monthlyRent }} | <strong>Status:</strong> {{ details.tenancy.status }}</p>
+    </section>
+  }
+
+  <section class="section">
+    <h3>My Payments</h3>
+    <ul>
+      @for (p of payments; track p.id) {
+        <li class="payment-item">
+          {{ p.paymentType }} ({{ p.billingMonth || 'Deposit' }}) — <strong>{{ p.amount }}</strong> [{{ p.status }}]
+          @if (p.status === 'PENDING' && p.paymentType === 'MONTHLY_RENT') {
+            <button (click)="pay(p.id)" class="pay-btn">Pay Rent</button>
+          }
+        </li>
+      }
+    </ul>
+  </section>
+</div>
