@@ -1,0 +1,39 @@
+<mat-toolbar class="topbar">
+  <a class="brand" [routerLink]="[base(), 'dashboard']">
+    <mat-icon>apartment</mat-icon>
+    <span>RentEase</span>
+  </a>
+
+  <nav class="nav" aria-label="Main">
+    @for (item of items(); track item.path) {
+      <a mat-button [routerLink]="[base(), item.path]" routerLinkActive="active">
+        <mat-icon>{{ item.icon }}</mat-icon>
+        {{ item.label }}
+      </a>
+    }
+  </nav>
+
+  <span class="spacer"></span>
+
+  <button mat-button class="user-btn" [matMenuTriggerFor]="userMenu">
+    <mat-icon>account_circle</mat-icon>
+    <span class="user-name">{{ user()?.name }}</span>
+    <span class="role-pill">{{ user()?.role }}</span>
+    <mat-icon iconPositionEnd>arrow_drop_down</mat-icon>
+  </button>
+  <mat-menu #userMenu="matMenu">
+    <a mat-menu-item [routerLink]="[base(), 'profile']">
+      <mat-icon>person</mat-icon><span>My profile</span>
+    </a>
+    <mat-divider />
+    <button mat-menu-item (click)="logout()">
+      <mat-icon>logout</mat-icon><span>Logout</span>
+    </button>
+  </mat-menu>
+</mat-toolbar>
+
+<main class="content">
+  <router-outlet />
+</main>
+
+<footer class="footer">RentEase · Building tenant and rent management</footer>

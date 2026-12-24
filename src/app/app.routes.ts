@@ -1,16 +1,59 @@
 import { Routes } from '@angular/router';
+import { guestGuard } from './core/guards/guest.guard';
 import { roleGuard } from './core/guards/role.guard';
-import { LoginComponent } from './features/auth/login/login.component';
-import { RegisterComponent } from './features/auth/register/register.component';
-import { OwnerDashboardComponent } from './features/owner/owner-dashboard/owner-dashboard.component';
-import { ManagerDashboardComponent } from './features/manager/manager-dashboard/manager-dashboard.component';
-import { TenantDashboardComponent } from './features/tenant/tenant-dashboard/tenant-dashboard.component';
+import { PlaceholderComponent } from './shared/components/placeholder/placeholder.component';
+import { ShellComponent } from './shared/layout/shell/shell.component';
+
+const page = (title: string) => ({ component: PlaceholderComponent, data: { title } });
+
+// pages that the Owner and the Manager share
+const staffPages: Routes = [
+  { path: 'buildings', ...page('Buildings') },
+  { path: 'rooms',     ...page('Rooms') },
+  { path: 'tenants',   ...page('Tenants') },
+  { path: 'payments',  ...page('Payments') },
+  { path: 'reports',   ...page('Reports') },
+  { path: 'profile',   ...page('Profile') },
+];
 
 export const routes: Routes = [
-  { path: 'login', component: LoginComponent },
-  { path: 'register', component: RegisterComponent },
-  { path: 'owner', component: OwnerDashboardComponent, canActivate: [roleGuard(['OWNER'])] },
-  { path: 'manager', component: ManagerDashboardComponent, canActivate: [roleGuard(['MANAGER'])] },
-  { path: 'tenant', component: TenantDashboardComponent, canActivate: [roleGuard(['TENANT'])] },
-  { path: '', redirectTo: 'login', pathMatch: 'full' }
+  { path: 'login',    canActivate: [guestGuard], ...page('Login') },
+  { path: 'register', canActivate: [guestGuard], ...page('Register') },
+
+  {
+    path: 'owner',
+    component: ShellComponent,
+    canActivate: [roleGuard(['OWNER'])],
+    children: [
+      { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
+      { path: 'dashboard', ...page('Owner dashboard') },
+      { path: 'managers',  ...page('Managers') }, // only the Owner has this page
+      ...staffPages,
+    ],
+  },
+  {
+    path: 'manager',
+    component: ShellComponent,
+    canActivate: [roleGuard(['MANAGER'])],
+    children: [
+      { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
+      { path: 'dashboard', ...page('Manager dashboard') },
+      ...staffPages,
+    ],
+  },
+  {
+    path: 'tenant',
+    component: ShellComponent,
+    canActivate: [roleGuard(['TENANT'])],
+    children: [
+      { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
+      { path: 'dashboard', ...page('Tenant home') },
+      { path: 'room',      ...page('My room') },
+      { path: 'payments',  ...page('My payments') },
+      { path: 'profile',   ...page('Profile') },
+    ],
+  },
+
+  { path: '', pathMatch: 'full', redirectTo: 'login' },
+  { path: '**', redirectTo: 'login' },
 ];

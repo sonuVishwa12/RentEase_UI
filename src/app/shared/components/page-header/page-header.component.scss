@@ -1,0 +1,10 @@
+.page-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+h1 { font: var(--mat-sys-headline-small); }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }

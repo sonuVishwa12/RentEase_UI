@@ -18,3 +18,48 @@ body {
   color: var(--mat-sys-on-surface);
   background: var(--mat-sys-surface-container);
 }
+
+h1, h2, h3, p { margin: 0; }
+a { color: var(--mat-sys-primary); }
+
+// ---------- layout helpers ----------
+.grid { display: grid; gap: 16px; }
+.grid-auto { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }   // cards: as many per row as fit
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.spacer { flex: 1 1 auto; }
+.full-width { width: 100%; }
+.mt { margin-top: 16px; }
+.right { text-align: right; }
+.muted { color: var(--mat-sys-on-surface-variant); }
+.center { display: grid; place-items: center; padding: 48px 0; }
+.table-wrap { overflow-x: auto; }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 16px; }
+
+// ---------- danger buttons (the Material 3 theme has no "warn" colour on buttons) ----------
+.btn-danger {
+  --mat-button-filled-container-color: var(--mat-sys-error);
+  --mat-button-filled-label-text-color: var(--mat-sys-on-error);
+  --mat-filled-button-container-color: var(--mat-sys-error);          // names used by older Material versions
+  --mat-filled-button-label-text-color: var(--mat-sys-on-error);
+}
+.btn-danger-text {
+  --mat-button-text-label-text-color: var(--mat-sys-error);
+  --mat-text-button-label-text-color: var(--mat-sys-error);
+}
+
+// ---------- snack bar colours (used by NotifyService) ----------
+.snack-success {
+  --mat-snack-bar-container-color: #15803d;
+  --mat-snack-bar-supporting-text-color: #fff;
+  --mat-snack-bar-button-color: #fff;
+  --mdc-snackbar-container-color: #15803d;
+  --mdc-snackbar-supporting-text-color: #fff;
+}
+.snack-error {
+  --mat-snack-bar-container-color: #b91c1c;
+  --mat-snack-bar-supporting-text-color: #fff;
+  --mat-snack-bar-button-color: #fff;
+  --mdc-snackbar-container-color: #b91c1c;
+  --mdc-snackbar-supporting-text-color: #fff;
+}
