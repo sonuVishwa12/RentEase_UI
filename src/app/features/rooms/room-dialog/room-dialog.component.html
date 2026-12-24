@@ -1,0 +1,20 @@
+<h2 mat-dialog-title>{{ data.room ? 'Edit room' : 'Add room' }}</h2>
+<form [formGroup]="form" (ngSubmit)="save()" novalidate>
+  <mat-dialog-content>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Room number</mat-label>
+      <input matInput formControlName="roomNumber" />
+      <mat-error>Room number is required</mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Room type</mat-label>
+      <mat-select formControlName="roomType">
+        @for (t of roomTypes; track t) { <mat-option [value]="t">{{ t.replace('_', ' ') }}</mat-option> }
+      </mat-select>
+    </mat-form-field>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" mat-dialog-close>Cancel</button>
+    <button mat-flat-button type="submit" [disabled]="saving()">{{ saving() ? 'Saving…' : 'Save' }}</button>
+  </mat-dialog-actions>
+</form>
