@@ -36,7 +36,10 @@ const staffPages: Routes = [
     path: 'reports',
     loadComponent: () => import('./features/reports/report/report.component').then(m => m.ReportComponent),
   },
-  { path: 'profile',   ...page('Profile') },
+  {
+    path: 'profile',
+    loadComponent: () => import('./features/profile/profile/profile.component').then(m => m.ProfileComponent),
+  },
 ];
 
 export const routes: Routes = [
@@ -84,7 +87,10 @@ export const routes: Routes = [
       { path: 'dashboard', ...page('Tenant home') },
       { path: 'room',      ...page('My room') },
       { path: 'payments',  ...page('My payments') },
-      { path: 'profile',   ...page('Profile') },
+      {
+    path: 'profile',
+    loadComponent: () => import('./features/profile/profile/profile.component').then(m => m.ProfileComponent),
+  },
     ],
   },
 
