@@ -17,7 +17,11 @@ const staffPages: Routes = [
 ];
 
 export const routes: Routes = [
-  { path: 'login',    canActivate: [guestGuard], ...page('Login') },
+  {
+    path: 'login',
+    canActivate: [guestGuard],
+    loadComponent: () => import('./features/auth/login/login.component').then(m => m.LoginComponent),
+  },
   { path: 'register', canActivate: [guestGuard], ...page('Register') },
 
   {
