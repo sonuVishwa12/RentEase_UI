@@ -25,7 +25,7 @@ export class TenantDashboardComponent implements OnInit {
   }
 
   load() {
-    const id = this.auth.getTenantId();
+    const id = this.auth.user()?.tenantId ?? null;
     if (!id) return;
     this.tenantService.get(id).subscribe(res => (this.details = res));
     this.paymentService.listForTenant(id).subscribe(res => (this.payments = res.content));

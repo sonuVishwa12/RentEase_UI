@@ -1,13 +1,16 @@
-import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { Injectable, inject } from '@angular/core';
 import { environment } from '../../../environments/environment';
+import { CreateManagerRequest, PageResponse, UserResponse } from '../models/api.models';
+import { toParams } from '../utils/http-utils';
 
 @Injectable({ providedIn: 'root' })
 export class UserService {
   private http = inject(HttpClient);
-  private base = `${environment.apiUrl}/users`;
+  private url = `${environment.apiUrl}/users`;
 
-  createManager(payload: { name: string; email: string; phone?: string; password: string }) {
-    return this.http.post<any>(this.base, payload);
+  createManager(dto: CreateManagerRequest) { return this.http.post<UserResponse>(this.url, dto); }
+  listManagers(page = 0, size = 100) {
+    return this.http.get<PageResponse<UserResponse>>(`${this.url}/managers`, { params: toParams({ page, size }) });
   }
 }

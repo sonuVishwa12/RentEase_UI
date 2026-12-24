@@ -22,7 +22,7 @@ export class RegisterComponent {
     this.auth.registerOwner({
       name: this.name,
       email: this.email,
-      phone: this.phone || undefined,
+      phone: this.phone,
       password: this.password
     }).subscribe(() => {
       alert('Registered! Please log in.');

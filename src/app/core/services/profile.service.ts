@@ -1,18 +1,13 @@
-import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { Injectable, inject } from '@angular/core';
 import { environment } from '../../../environments/environment';
-import { ProfileResponse } from '../models/api.models';
+import { ProfileResponse, ProfileUpdateRequest } from '../models/api.models';
 
 @Injectable({ providedIn: 'root' })
 export class ProfileService {
   private http = inject(HttpClient);
-  private base = `${environment.apiUrl}/profile`;
+  private url = `${environment.apiUrl}/profile`;
 
-  get() {
-    return this.http.get<ProfileResponse>(this.base);
-  }
-
-  update(payload: { name?: string; phone?: string }) {
-    return this.http.put<ProfileResponse>(this.base, payload);
-  }
+  get() { return this.http.get<ProfileResponse>(this.url); }
+  update(dto: ProfileUpdateRequest) { return this.http.put<ProfileResponse>(this.url, dto); }
 }
