@@ -60,7 +60,10 @@ export const routes: Routes = [
     canActivate: [roleGuard(['OWNER'])],
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
-      { path: 'dashboard', ...page('Owner dashboard') },
+      {
+        path: 'dashboard',
+        loadComponent: () => import('./features/dashboard/staff-dashboard/staff-dashboard.component').then(m => m.StaffDashboardComponent),
+      },
       {
         path: 'managers',
         loadComponent: () => import('./features/managers/managers/managers.component').then(m => m.ManagersComponent),
@@ -74,7 +77,10 @@ export const routes: Routes = [
     canActivate: [roleGuard(['MANAGER'])],
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
-      { path: 'dashboard', ...page('Manager dashboard') },
+      {
+        path: 'dashboard',
+        loadComponent: () => import('./features/dashboard/staff-dashboard/staff-dashboard.component').then(m => m.StaffDashboardComponent),
+      },
       ...staffPages,
     ],
   },

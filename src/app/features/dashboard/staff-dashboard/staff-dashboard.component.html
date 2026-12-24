@@ -1,0 +1,60 @@
+<app-page-header [title]="'Hello, ' + name()" [subtitle]="'Here is how ' + (now | date: 'MMMM yyyy') + ' is going'" />
+
+@if (loading()) {
+  <div class="center"><mat-spinner diameter="48" /></div>
+} @else {
+  <div class="grid grid-auto">
+    <mat-card class="stat"><mat-icon>apartment</mat-icon><span class="stat-value">{{ buildingCount() }}</span><span class="stat-label">Buildings</span></mat-card>
+    <mat-card class="stat"><mat-icon>groups</mat-icon><span class="stat-value">{{ tenantCount() }}</span><span class="stat-label">Current tenants</span></mat-card>
+    <mat-card class="stat"><mat-icon>check_circle</mat-icon><span class="stat-value">{{ paid() | currency: 'INR' : 'symbol' : '1.0-0' }}</span><span class="stat-label">Paid this month</span></mat-card>
+    <mat-card class="stat"><mat-icon>schedule</mat-icon><span class="stat-value">{{ pending() | currency: 'INR' : 'symbol' : '1.0-0' }}</span><span class="stat-label">Pending this month</span></mat-card>
+  </div>
+
+  <mat-card class="mt">
+    <mat-card-header><mat-card-title>Quick actions</mat-card-title></mat-card-header>
+    <mat-card-content class="row actions">
+      <a mat-flat-button [routerLink]="[home, 'tenants', 'new']"><mat-icon>person_add</mat-icon> Add tenant</a>
+      <a mat-stroked-button [routerLink]="[home, 'payments']"><mat-icon>payments</mat-icon> Record a payment</a>
+      <a mat-stroked-button [routerLink]="[home, 'reports']"><mat-icon>bar_chart</mat-icon> Monthly report</a>
+      @if (isOwner) {
+        <a mat-stroked-button [routerLink]="[home, 'managers']"><mat-icon>supervisor_account</mat-icon> Managers</a>
+      }
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="mt">
+    <mat-card-header><mat-card-title>Pending payments this month</mat-card-title></mat-card-header>
+    <mat-card-content>
+      @if (pendingItems().length === 0) {
+        <app-empty-state title="All clear" icon="task_alt" message="No pending payments for this month." />
+      } @else {
+        <div class="table-wrap">
+          <table mat-table [dataSource]="pendingItems()" class="full-width">
+            <ng-container matColumnDef="tenant">
+              <th mat-header-cell *matHeaderCellDef>Tenant</th>
+              <td mat-cell *matCellDef="let i"><a [routerLink]="[home, 'payments']" [queryParams]="{ tenantId: i.tenantId }">{{ i.tenantName }}</a></td>
+            </ng-container>
+            <ng-container matColumnDef="room">
+              <th mat-header-cell *matHeaderCellDef>Room</th>
+              <td mat-cell *matCellDef="let i">{{ i.buildingName }} · {{ i.roomNumber }}</td>
+            </ng-container>
+            <ng-container matColumnDef="type">
+              <th mat-header-cell *matHeaderCellDef>Type</th>
+              <td mat-cell *matCellDef="let i">{{ i.paymentType.replaceAll('_', ' ') }}</td>
+            </ng-container>
+            <ng-container matColumnDef="amount">
+              <th mat-header-cell *matHeaderCellDef>Amount</th>
+              <td mat-cell *matCellDef="let i">{{ i.amount | currency: 'INR' : 'symbol' : '1.0-2' }}</td>
+            </ng-container>
+            <ng-container matColumnDef="due">
+              <th mat-header-cell *matHeaderCellDef>Due</th>
+              <td mat-cell *matCellDef="let i">{{ i.dueDate | date: 'dd MMM yyyy' }}</td>
+            </ng-container>
+            <tr mat-header-row *matHeaderRowDef="columns"></tr>
+            <tr mat-row *matRowDef="let row; columns: columns"></tr>
+          </table>
+        </div>
+      }
+    </mat-card-content>
+  </mat-card>
+}
