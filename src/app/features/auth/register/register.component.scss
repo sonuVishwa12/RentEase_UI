@@ -1,32 +1,4 @@
-.auth-card {
-  max-width: 400px;
-  margin: 60px auto;
-  padding: 24px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-}
+@use '../auth-layout';
 
-.form-group {
-  margin-bottom: 10px;
-
-  label {
-    display: block;
-    margin-bottom: 4px;
-  }
-
-  input {
-    width: 100%;
-    padding: 8px;
-    box-sizing: border-box;
-  }
-}
-
-.btn-primary {
-  width: 100%;
-  padding: 10px;
-  cursor: pointer;
-}
-
-.auth-link {
-  margin-top: 12px;
-}
+// the "passwords do not match" message belongs to the whole form, so it is a plain paragraph
+.field-error { color: var(--mat-sys-error); font: var(--mat-sys-body-small); margin: -8px 0 12px 16px; }
