@@ -63,3 +63,7 @@ a { color: var(--mat-sys-primary); }
   --mdc-snackbar-container-color: #b91c1c;
   --mdc-snackbar-supporting-text-color: #fff;
 }
+
+.stat { display: grid; gap: 4px; padding: 16px; }
+.stat-value { font: var(--mat-sys-headline-medium); color: var(--mat-sys-primary); }
+.stat-label { font: var(--mat-sys-label-medium); color: var(--mat-sys-on-surface-variant); text-transform: uppercase; letter-spacing: .04em; }

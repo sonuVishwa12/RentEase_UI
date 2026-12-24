@@ -32,7 +32,10 @@ const staffPages: Routes = [
     path: 'payments',
     loadComponent: () => import('./features/payments/payments/payments.component').then(m => m.PaymentsComponent),
   },
-  { path: 'reports',   ...page('Reports') },
+  {
+    path: 'reports',
+    loadComponent: () => import('./features/reports/report/report.component').then(m => m.ReportComponent),
+  },
   { path: 'profile',   ...page('Profile') },
 ];
 

@@ -1,0 +1,91 @@
+<app-page-header title="Monthly report" subtitle="All payments for one month" />
+
+<mat-card>
+  <mat-card-content class="row filters">
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>Month</mat-label>
+      <input matInput type="month" [value]="month()" (change)="month.set($any($event.target).value)" />
+    </mat-form-field>
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>Building</mat-label>
+      <mat-select [value]="buildingId()" (selectionChange)="buildingId.set($event.value)">
+        <mat-option [value]="null">All buildings</mat-option>
+        @for (b of buildings(); track b.id) { <mat-option [value]="b.id">{{ b.name }}</mat-option> }
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>Type</mat-label>
+      <mat-select [value]="type()" (selectionChange)="type.set($event.value)">
+        <mat-option value="">All types</mat-option>
+        @for (t of types; track t) { <mat-option [value]="t">{{ t.replaceAll('_', ' ') }}</mat-option> }
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>Status</mat-label>
+      <mat-select [value]="status()" (selectionChange)="status.set($event.value)">
+        <mat-option value="">All</mat-option>
+        <mat-option value="PENDING">Pending</mat-option>
+        <mat-option value="PAID">Paid</mat-option>
+      </mat-select>
+    </mat-form-field>
+    <button mat-flat-button type="button" (click)="run()"><mat-icon>search</mat-icon> Show report</button>
+  </mat-card-content>
+</mat-card>
+
+@if (loading()) {
+  <div class="center"><mat-spinner diameter="48" /></div>
+} @else if (report(); as r) {
+  <div class="grid grid-auto mt">
+    <mat-card class="stat"><span class="stat-value">{{ r.summary.totalPaid | currency: 'INR' : 'symbol' : '1.0-2' }}</span><span class="stat-label">Paid</span></mat-card>
+    <mat-card class="stat"><span class="stat-value">{{ r.summary.totalPending | currency: 'INR' : 'symbol' : '1.0-2' }}</span><span class="stat-label">Pending</span></mat-card>
+    <mat-card class="stat"><span class="stat-value">{{ r.summary.count }}</span><span class="stat-label">Records</span></mat-card>
+  </div>
+
+  <mat-card class="mt">
+    <mat-card-content>
+      @if (r.content.length === 0) {
+        <app-empty-state title="Nothing for this month" icon="bar_chart" message="No payments match these filters." />
+      } @else {
+        <div class="table-wrap">
+          <table mat-table [dataSource]="r.content" class="full-width">
+            <ng-container matColumnDef="tenant">
+              <th mat-header-cell *matHeaderCellDef>Tenant</th>
+              <td mat-cell *matCellDef="let i">
+                <a [routerLink]="[home, 'payments']" [queryParams]="{ tenantId: i.tenantId }">{{ i.tenantName }}</a>
+              </td>
+            </ng-container>
+            <ng-container matColumnDef="room">
+              <th mat-header-cell *matHeaderCellDef>Building · Room</th>
+              <td mat-cell *matCellDef="let i">{{ i.buildingName }} · {{ i.roomNumber }}</td>
+            </ng-container>
+            <ng-container matColumnDef="type">
+              <th mat-header-cell *matHeaderCellDef>Type</th>
+              <td mat-cell *matCellDef="let i">{{ i.paymentType.replaceAll('_', ' ') }}</td>
+            </ng-container>
+            <ng-container matColumnDef="amount">
+              <th mat-header-cell *matHeaderCellDef>Amount</th>
+              <td mat-cell *matCellDef="let i">{{ i.amount | currency: 'INR' : 'symbol' : '1.0-2' }}</td>
+            </ng-container>
+            <ng-container matColumnDef="due">
+              <th mat-header-cell *matHeaderCellDef>Due</th>
+              <td mat-cell *matCellDef="let i">{{ i.dueDate | date: 'dd MMM yyyy' }}</td>
+            </ng-container>
+            <ng-container matColumnDef="status">
+              <th mat-header-cell *matHeaderCellDef>Status</th>
+              <td mat-cell *matCellDef="let i"><app-status-chip [value]="i.status" /></td>
+            </ng-container>
+            <ng-container matColumnDef="reference">
+              <th mat-header-cell *matHeaderCellDef>Reference</th>
+              <td mat-cell *matCellDef="let i">{{ i.referenceNumber || '-' }}</td>
+            </ng-container>
+            <tr mat-header-row *matHeaderRowDef="columns"></tr>
+            <tr mat-row *matRowDef="let row; columns: columns"></tr>
+          </table>
+        </div>
+        @if (r.totalElements > r.content.length) {
+          <p class="muted mt">Showing the first {{ r.content.length }} of {{ r.totalElements }} records. Narrow the filters to see the rest.</p>
+        }
+      }
+    </mat-card-content>
+  </mat-card>
+}
