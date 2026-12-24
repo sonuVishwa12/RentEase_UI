@@ -1,0 +1,39 @@
+<h2 mat-dialog-title>Add payment</h2>
+<form [formGroup]="form" (ngSubmit)="save()" novalidate>
+  <mat-dialog-content>
+    <div class="form-grid">
+      <mat-form-field appearance="outline">
+        <mat-label>Type</mat-label>
+        <mat-select formControlName="paymentType">
+          @for (t of types; track t) { <mat-option [value]="t">{{ t.replaceAll('_', ' ') }}</mat-option> }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Amount (₹)</mat-label>
+        <input matInput type="number" min="0" step="0.01" formControlName="amount" />
+        <mat-error>Enter an amount above 0</mat-error>
+      </mat-form-field>
+
+      @if (form.controls.paymentType.value !== 'DEPOSIT') {
+        <mat-form-field appearance="outline">
+          <mat-label>Billing month</mat-label>
+          <input matInput type="month" formControlName="billingMonth" />
+        </mat-form-field>
+      }
+
+      <mat-form-field appearance="outline">
+        <mat-label>Due date</mat-label>
+        <input matInput type="date" formControlName="dueDate" />
+      </mat-form-field>
+    </div>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Notes (optional)</mat-label>
+      <input matInput formControlName="notes" />
+    </mat-form-field>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" mat-dialog-close>Cancel</button>
+    <button mat-flat-button type="submit" [disabled]="saving()">{{ saving() ? 'Saving…' : 'Save' }}</button>
+  </mat-dialog-actions>
+</form>

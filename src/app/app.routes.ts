@@ -28,7 +28,10 @@ const staffPages: Routes = [
     path: 'tenants/:id',
     loadComponent: () => import('./features/tenants/tenant-detail/tenant-detail.component').then(m => m.TenantDetailComponent),
   },
-  { path: 'payments',  ...page('Payments') },
+  {
+    path: 'payments',
+    loadComponent: () => import('./features/payments/payments/payments.component').then(m => m.PaymentsComponent),
+  },
   { path: 'reports',   ...page('Reports') },
   { path: 'profile',   ...page('Profile') },
 ];
