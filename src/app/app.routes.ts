@@ -8,7 +8,10 @@ const page = (title: string) => ({ component: PlaceholderComponent, data: { titl
 
 // pages that the Owner and the Manager share
 const staffPages: Routes = [
-  { path: 'buildings', ...page('Buildings') },
+  {
+    path: 'buildings',
+    loadComponent: () => import('./features/buildings/buildings/buildings.component').then(m => m.BuildingsComponent),
+  },
   { path: 'rooms',     ...page('Rooms') },
   { path: 'tenants',   ...page('Tenants') },
   { path: 'payments',  ...page('Payments') },

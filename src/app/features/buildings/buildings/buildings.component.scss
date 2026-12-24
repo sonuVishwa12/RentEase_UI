@@ -1,0 +1,8 @@
+.building { overflow: hidden; }
+.img {
+  height: 150px;
+  background-image: var(--img), linear-gradient(135deg, #1f3864, #2f5597 60%, #5b8def);
+  background-size: cover;
+  background-position: center;
+}
+mat-card-header { padding-top: 16px; }
