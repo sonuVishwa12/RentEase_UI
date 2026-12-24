@@ -1,0 +1,127 @@
+import { DatePipe } from '@angular/common';
+import { Component, OnInit, inject, signal } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatDialog } from '@angular/material/dialog';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatSelectModule } from '@angular/material/select';
+import { MatTableModule } from '@angular/material/table';
+import { forkJoin } from 'rxjs';
+import { BuildingManagerResponse, BuildingResponse, UserResponse } from '../../../core/models/api.models';
+import { BuildingService } from '../../../core/services/building.service';
+import { NotifyService } from '../../../core/services/notify.service';
+import { UserService } from '../../../core/services/user.service';
+import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialog/confirm-dialog.component';
+import { EmptyStateComponent } from '../../../shared/components/empty-state/empty-state.component';
+import { PageHeaderComponent } from '../../../shared/components/page-header/page-header.component';
+import { AssignManagerDialogComponent } from '../assign-manager-dialog/assign-manager-dialog.component';
+import { ManagerDialogComponent } from '../manager-dialog/manager-dialog.component';
+
+@Component({
+  selector: 'app-managers',
+  standalone: true,
+  imports: [
+    DatePipe,
+    MatButtonModule,
+    MatCardModule,
+    MatIconModule,
+    MatTableModule,
+    MatFormFieldModule,
+    MatSelectModule,
+    MatProgressSpinnerModule,
+    PageHeaderComponent,
+    EmptyStateComponent,
+  ],
+  templateUrl: './managers.component.html',
+  styleUrl: './managers.component.scss',
+})
+export class ManagersComponent implements OnInit {
+  private users = inject(UserService);
+  private buildingApi = inject(BuildingService);
+  private dialog = inject(MatDialog);
+  private notify = inject(NotifyService);
+
+  readonly managerColumns = ['name', 'email', 'phone', 'actions'];
+  readonly assignedColumns = ['manager', 'email', 'assignedOn', 'actions'];
+
+  managers = signal<UserResponse[]>([]);
+  buildings = signal<BuildingResponse[]>([]);
+  assigned = signal<BuildingManagerResponse[]>([]);
+  selectedBuildingId = signal<number | null>(null);
+  loading = signal(true);
+
+  ngOnInit() {
+    forkJoin({ managers: this.users.listManagers(), buildings: this.buildingApi.list() }).subscribe({
+      next: r => {
+        this.managers.set(r.managers.content);
+        this.buildings.set(r.buildings.content);
+        this.loading.set(false);
+      },
+      error: () => this.loading.set(false),
+    });
+  }
+
+  reloadManagers() {
+    this.users.listManagers().subscribe(p => this.managers.set(p.content));
+  }
+
+  openCreate() {
+    this.dialog
+      .open(ManagerDialogComponent, { width: '520px', maxWidth: '95vw' })
+      .afterClosed()
+      .subscribe((created?: UserResponse) => {
+        if (!created) return;
+        this.reloadManagers();
+        this.openAssign(created); // offer to assign straight away
+      });
+  }
+
+  openAssign(manager: UserResponse) {
+    this.dialog
+      .open(AssignManagerDialogComponent, {
+        data: { manager, buildings: this.buildings() },
+        width: '440px',
+        maxWidth: '95vw',
+      })
+      .afterClosed()
+      .subscribe(ok => {
+        if (ok) this.refreshAssigned();
+      });
+  }
+
+  pickBuilding(id: number) {
+    this.selectedBuildingId.set(id);
+    this.refreshAssigned();
+  }
+
+  refreshAssigned() {
+    const id = this.selectedBuildingId();
+    if (!id) {
+      this.assigned.set([]);
+      return;
+    }
+    this.buildingApi.listManagers(id).subscribe(list => this.assigned.set(list));
+  }
+
+  remove(link: BuildingManagerResponse) {
+    this.dialog
+      .open(ConfirmDialogComponent, {
+        data: {
+          title: 'Remove manager',
+          message: `Remove ${link.managerName} from this building?`,
+          confirmText: 'Remove',
+          danger: true,
+        },
+      })
+      .afterClosed()
+      .subscribe(ok => {
+        if (!ok) return;
+        this.buildingApi.removeManager(link.buildingId, link.managerId).subscribe(() => {
+          this.notify.success('Manager removed');
+          this.refreshAssigned();
+        });
+      });
+  }
+}
