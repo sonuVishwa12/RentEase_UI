@@ -1,23 +1,59 @@
-<div class="auth-card">
-  <h2>Register Owner</h2>
-  <form (ngSubmit)="onSubmit()">
-    <div class="form-group">
-      <label>Name</label>
-      <input type="text" [(ngModel)]="name" name="name" required />
-    </div>
-    <div class="form-group">
-      <label>Email</label>
-      <input type="email" [(ngModel)]="email" name="email" required />
-    </div>
-    <div class="form-group">
-      <label>Phone (10 digits, optional)</label>
-      <input type="text" [(ngModel)]="phone" name="phone" />
-    </div>
-    <div class="form-group">
-      <label>Password</label>
-      <input type="password" [(ngModel)]="password" name="password" required />
-    </div>
-    <button type="submit" class="btn-primary">Register</button>
-  </form>
-  <p class="auth-link"><a routerLink="/login">Back to Login</a></p>
+<div class="auth-layout">
+  <section class="hero" [style.--img]="'url(/images/login-hero.jpg)'">
+    <h1>Start managing your rentals</h1>
+    <p>Create an owner account, add your buildings and invite your managers.</p>
+  </section>
+
+  <section class="panel">
+    <mat-card class="auth-card">
+      <mat-card-header>
+        <mat-card-title>Create an owner account</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Full name</mat-label>
+            <input matInput formControlName="name" />
+            <mat-error>Name is required</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Email</mat-label>
+            <input matInput type="email" formControlName="email" />
+            <mat-error>Enter a valid email address</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Phone (10 digits)</mat-label>
+            <input matInput formControlName="phone" inputmode="numeric" maxlength="10" />
+            <mat-error>Enter a 10-digit phone number</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Password</mat-label>
+            <input matInput [type]="hide() ? 'password' : 'text'" formControlName="password" autocomplete="new-password" />
+            <button mat-icon-button matSuffix type="button" (click)="hide.set(!hide())" aria-label="Show or hide password">
+              <mat-icon>{{ hide() ? 'visibility_off' : 'visibility' }}</mat-icon>
+            </button>
+            <mat-hint>At least 8 characters, with a letter and a digit</mat-hint>
+            <mat-error>Use at least 8 characters, with a letter and a digit</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Confirm password</mat-label>
+            <input matInput [type]="hide() ? 'password' : 'text'" formControlName="confirm" autocomplete="new-password" />
+            <mat-error>Please confirm the password</mat-error>
+          </mat-form-field>
+          @if (form.hasError('mismatch') && form.controls.confirm.touched) {
+            <p class="field-error">Passwords do not match</p>
+          }
+
+          <button mat-flat-button class="full-width" type="submit" [disabled]="loading()">
+            @if (loading()) { <mat-spinner diameter="20" /> } @else { Create account }
+          </button>
+        </form>
+        <p class="switch muted">Already have an account? <a routerLink="/login">Log in</a></p>
+      </mat-card-content>
+    </mat-card>
+  </section>
 </div>
