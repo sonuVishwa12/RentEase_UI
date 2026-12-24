@@ -1,0 +1,16 @@
+<h2 mat-dialog-title>Assign {{ data.manager.name }} to a building</h2>
+<form [formGroup]="form" (ngSubmit)="assign()" novalidate>
+  <mat-dialog-content>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Building</mat-label>
+      <mat-select formControlName="buildingId">
+        @for (b of data.buildings; track b.id) { <mat-option [value]="b.id">{{ b.name }}</mat-option> }
+      </mat-select>
+      <mat-error>Choose a building</mat-error>
+    </mat-form-field>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" mat-dialog-close>Later</button>
+    <button mat-flat-button type="submit" [disabled]="saving()">Assign</button>
+  </mat-dialog-actions>
+</form>

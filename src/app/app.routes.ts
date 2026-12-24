@@ -38,7 +38,10 @@ export const routes: Routes = [
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
       { path: 'dashboard', ...page('Owner dashboard') },
-      { path: 'managers',  ...page('Managers') }, // only the Owner has this page
+      {
+        path: 'managers',
+        loadComponent: () => import('./features/managers/managers/managers.component').then(m => m.ManagersComponent),
+      }, // only the Owner has this page
       ...staffPages,
     ],
   },
