@@ -1,0 +1,15 @@
+<h2 mat-dialog-title>Move out {{ data.name }}</h2>
+<form [formGroup]="form" (ngSubmit)="save()" novalidate>
+  <mat-dialog-content>
+    <p class="muted">The tenancy is closed and room {{ data.roomNumber }} becomes available again. The history is kept.</p>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Move-out date</mat-label>
+      <input matInput type="date" formControlName="moveOutDate" />
+      <mat-error>Choose a date</mat-error>
+    </mat-form-field>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" mat-dialog-close>Cancel</button>
+    <button mat-flat-button class="btn-danger" type="submit" [disabled]="saving()">Move out</button>
+  </mat-dialog-actions>
+</form>
