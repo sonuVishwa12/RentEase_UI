@@ -83,3 +83,25 @@ a { color: var(--mat-sys-primary); }
     content: attr(data-label); font-weight: 500; text-align: left; color: var(--mat-sys-on-surface-variant);
   }
 }
+
+@keyframes fade-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+// every page that the router opens fades up
+main.content > * { animation: fade-up .35s ease both; }
+
+// cards and tiles appear one after another (each gets --i from the template)
+.grid > * { animation: fade-up .4s ease both; animation-delay: calc(var(--i, 0) * 60ms); }
+
+// cards lift when you point at them
+.grid-auto > mat-card { transition: transform .2s ease, box-shadow .2s ease; }
+.grid-auto > mat-card:hover { transform: translateY(-4px); box-shadow: var(--mat-sys-level3); }
+
+// small touches
+.nav a { transition: background .2s ease; }
+button:active { transform: scale(.98); }
+.hero h1, .hero p { animation: fade-up .7s ease both; }
+
+// people who turn animations off in their system settings get none
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

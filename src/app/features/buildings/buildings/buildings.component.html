@@ -13,8 +13,8 @@
     [message]="isOwner ? 'Add your first building to get started.' : 'No building is assigned to you yet. Please ask the owner.'" />
 } @else {
   <div class="grid grid-auto">
-    @for (b of items(); track b.id) {
-      <mat-card class="building">
+    @for (b of items(); track b.id; let i = $index) {
+      <mat-card class="building" [style.--i]="i">
         <div class="img" [style.--img]="imgFor(b.id)"></div>
         <mat-card-header>
           <mat-card-title>{{ b.name }}</mat-card-title>

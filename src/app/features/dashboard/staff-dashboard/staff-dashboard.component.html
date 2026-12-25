@@ -4,10 +4,10 @@
   <div class="center"><mat-spinner diameter="48" /></div>
 } @else {
   <div class="grid grid-auto">
-    <mat-card class="stat"><mat-icon>apartment</mat-icon><span class="stat-value">{{ buildingCount() }}</span><span class="stat-label">Buildings</span></mat-card>
-    <mat-card class="stat"><mat-icon>groups</mat-icon><span class="stat-value">{{ tenantCount() }}</span><span class="stat-label">Current tenants</span></mat-card>
-    <mat-card class="stat"><mat-icon>check_circle</mat-icon><span class="stat-value">{{ paid() | currency: 'INR' : 'symbol' : '1.0-0' }}</span><span class="stat-label">Paid this month</span></mat-card>
-    <mat-card class="stat"><mat-icon>schedule</mat-icon><span class="stat-value">{{ pending() | currency: 'INR' : 'symbol' : '1.0-0' }}</span><span class="stat-label">Pending this month</span></mat-card>
+    <mat-card class="stat" style="--i: 0"><mat-icon>apartment</mat-icon><span class="stat-value">{{ buildingCount() }}</span><span class="stat-label">Buildings</span></mat-card>
+    <mat-card class="stat" style="--i: 1"><mat-icon>groups</mat-icon><span class="stat-value">{{ tenantCount() }}</span><span class="stat-label">Current tenants</span></mat-card>
+    <mat-card class="stat" style="--i: 2"><mat-icon>check_circle</mat-icon><span class="stat-value">{{ paid() | currency: 'INR' : 'symbol' : '1.0-0' }}</span><span class="stat-label">Paid this month</span></mat-card>
+    <mat-card class="stat" style="--i: 3"><mat-icon>schedule</mat-icon><span class="stat-value">{{ pending() | currency: 'INR' : 'symbol' : '1.0-0' }}</span><span class="stat-label">Pending this month</span></mat-card>
   </div>
 
   <mat-card class="mt">

@@ -9,17 +9,17 @@
   </div>
 
   <div class="grid grid-auto mt">
-    <mat-card class="stat">
+    <mat-card class="stat" style="--i: 0">
       <mat-icon>home</mat-icon>
       <span class="stat-value">{{ d.tenancy.monthlyRent | currency: 'INR' : 'symbol' : '1.0-0' }}</span>
       <span class="stat-label">Monthly rent</span>
     </mat-card>
-    <mat-card class="stat">
+    <mat-card class="stat" style="--i: 1">
       <mat-icon>event</mat-icon>
       <span class="stat-value">{{ nextRent() ? (nextRent()!.dueDate | date: 'dd MMM') : 'None' }}</span>
       <span class="stat-label">Next rent due</span>
     </mat-card>
-    <mat-card class="stat">
+    <mat-card class="stat" style="--i: 2">
       <mat-icon>schedule</mat-icon>
       <span class="stat-value">{{ pendingTotal() | currency: 'INR' : 'symbol' : '1.0-0' }}</span>
       <span class="stat-label">Pending in total</span>
