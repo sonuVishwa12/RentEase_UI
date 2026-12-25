@@ -91,7 +91,10 @@ export const routes: Routes = [
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
       { path: 'dashboard', ...page('Tenant home') },
-      { path: 'room',      ...page('My room') },
+      {
+        path: 'room',
+        loadComponent: () => import('./features/tenant/my-room/my-room.component').then(m => m.MyRoomComponent),
+      },
       { path: 'payments',  ...page('My payments') },
       {
     path: 'profile',
