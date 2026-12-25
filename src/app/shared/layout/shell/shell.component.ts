@@ -11,6 +11,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { map } from 'rxjs';
 import { AuthService } from '../../../core/services/auth.service';
+import { ThemeService } from '../../../core/services/theme.service';
 import { NAV_ITEMS } from '../nav-items';
 
 @Component({
@@ -34,6 +35,7 @@ import { NAV_ITEMS } from '../nav-items';
 export class ShellComponent {
   private auth = inject(AuthService);
   private breakpoints = inject(BreakpointObserver);
+  theme = inject(ThemeService);
 
   user = this.auth.user;
   base = computed(() => this.auth.homePath());

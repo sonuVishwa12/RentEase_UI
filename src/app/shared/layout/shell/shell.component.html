@@ -1,6 +1,6 @@
 <mat-sidenav-container class="shell">
   <mat-sidenav mode="over" class="drawer" [opened]="isMobile() && drawerOpen()" (closedStart)="drawerOpen.set(false)">
-    <div class="drawer-head"><mat-icon>apartment</mat-icon> RentEase</div>
+    <div class="drawer-head"><img src="/logo.svg" alt="" width="28" height="28" /> RentEase</div>
     <mat-nav-list>
       @for (item of items(); track item.path) {
         <a mat-list-item [routerLink]="[base(), item.path]" routerLinkActive="active" (click)="drawerOpen.set(false)">
@@ -16,7 +16,7 @@
       @if (isMobile()) {
         <button mat-icon-button type="button" aria-label="Open menu" (click)="drawerOpen.set(true)"><mat-icon>menu</mat-icon></button>
       }
-      <a class="brand" [routerLink]="[base(), 'dashboard']"><mat-icon>apartment</mat-icon><span>RentEase</span></a>
+      <a class="brand" [routerLink]="[base(), 'dashboard']"><img src="/logo.svg" alt="" width="28" height="28" /><span>RentEase</span></a>
 
       @if (!isMobile()) {
         <nav class="nav" aria-label="Main">
@@ -29,6 +29,10 @@
       }
 
       <span class="spacer"></span>
+
+      <button mat-icon-button type="button" (click)="theme.toggle()" aria-label="Toggle dark mode">
+        <mat-icon>{{ theme.mode() === 'dark' ? 'light_mode' : 'dark_mode' }}</mat-icon>
+      </button>
 
       <button mat-button class="user-btn" [matMenuTriggerFor]="userMenu">
         <mat-icon>account_circle</mat-icon>
