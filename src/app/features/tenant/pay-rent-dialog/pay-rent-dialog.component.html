@@ -1,0 +1,19 @@
+<h2 mat-dialog-title>Pay rent</h2>
+<form [formGroup]="form" (ngSubmit)="pay()" novalidate>
+  <mat-dialog-content>
+    <p>
+      You are paying <strong>{{ payment.amount | currency: 'INR' : 'symbol' : '1.0-2' }}</strong>
+      for <strong>{{ payment.billingMonth }}</strong>.
+    </p>
+    <p class="muted">Pay through your usual method (for example UPI), then enter the payment reference here. Your owner can check it against the bank record.</p>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Payment reference</mat-label>
+      <input matInput formControlName="referenceNumber" placeholder="For example UPI-1001" />
+      <mat-error>Enter the payment reference</mat-error>
+    </mat-form-field>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" mat-dialog-close>Cancel</button>
+    <button mat-flat-button type="submit" [disabled]="saving()">{{ saving() ? 'Paying…' : 'Confirm payment' }}</button>
+  </mat-dialog-actions>
+</form>

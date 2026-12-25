@@ -95,7 +95,10 @@ export const routes: Routes = [
         path: 'room',
         loadComponent: () => import('./features/tenant/my-room/my-room.component').then(m => m.MyRoomComponent),
       },
-      { path: 'payments',  ...page('My payments') },
+      {
+        path: 'payments',
+        loadComponent: () => import('./features/tenant/my-payments/my-payments.component').then(m => m.MyPaymentsComponent),
+      },
       {
     path: 'profile',
     loadComponent: () => import('./features/profile/profile/profile.component').then(m => m.ProfileComponent),
