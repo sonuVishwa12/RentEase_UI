@@ -9,10 +9,10 @@
 
 .hero {
   position: relative; color: #fff; display: flex; flex-direction: column; justify-content: flex-end; padding: 48px;
-  background-image: var(--img), linear-gradient(135deg, #1f3864, #2f5597 60%, #5b8def);
+  background-image: var(--img);
   background-size: cover; background-position: center;
 }
-.hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(15, 23, 42, .75), rgba(15, 23, 42, .1)); }
+.hero::before { content: ''; position: absolute; inset: 0; background: rgba(15, 23, 42, .3); }
 .hero > * { position: relative; }
 .hero h1 { font: var(--mat-sys-display-small); margin-bottom: 8px; }
 
