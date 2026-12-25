@@ -5,7 +5,9 @@
 </app-page-header>
 
 @if (loading()) {
-  <div class="center"><mat-spinner diameter="48" /></div>
+  <div class="grid grid-auto">
+    @for (n of [1, 2, 3]; track n) { <app-skeleton variant="card" /> }
+  </div>
 } @else if (items().length === 0) {
   <app-empty-state
     title="No buildings yet"

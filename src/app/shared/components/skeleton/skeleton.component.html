@@ -1,0 +1,9 @@
+@if (variant() === 'card') {
+  <div class="card-skel">
+    <div class="img shimmer"></div>
+    <div class="bar shimmer" style="width: 60%"></div>
+    <div class="bar shimmer" style="width: 40%"></div>
+  </div>
+} @else {
+  @for (i of items(); track i) { <div class="bar shimmer" [style.width.%]="100 - (i % 3) * 15"></div> }
+}

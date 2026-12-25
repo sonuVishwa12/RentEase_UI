@@ -14,6 +14,7 @@ import { RoomService } from '../../../core/services/room.service';
 import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialog/confirm-dialog.component';
 import { EmptyStateComponent } from '../../../shared/components/empty-state/empty-state.component';
 import { PageHeaderComponent } from '../../../shared/components/page-header/page-header.component';
+import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
 import { StatusChipComponent } from '../../../shared/components/status-chip/status-chip.component';
 import { RoomDialogComponent } from '../room-dialog/room-dialog.component';
 
@@ -31,6 +32,7 @@ import { RoomDialogComponent } from '../room-dialog/room-dialog.component';
     PageHeaderComponent,
     EmptyStateComponent,
     StatusChipComponent,
+    SkeletonComponent,
   ],
   templateUrl: './rooms.component.html',
   styleUrl: './rooms.component.scss',

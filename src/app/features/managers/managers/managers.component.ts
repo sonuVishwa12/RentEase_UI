@@ -16,6 +16,7 @@ import { UserService } from '../../../core/services/user.service';
 import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialog/confirm-dialog.component';
 import { EmptyStateComponent } from '../../../shared/components/empty-state/empty-state.component';
 import { PageHeaderComponent } from '../../../shared/components/page-header/page-header.component';
+import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
 import { AssignManagerDialogComponent } from '../assign-manager-dialog/assign-manager-dialog.component';
 import { ManagerDialogComponent } from '../manager-dialog/manager-dialog.component';
 
@@ -33,6 +34,7 @@ import { ManagerDialogComponent } from '../manager-dialog/manager-dialog.compone
     MatProgressSpinnerModule,
     PageHeaderComponent,
     EmptyStateComponent,
+    SkeletonComponent,
   ],
   templateUrl: './managers.component.html',
   styleUrl: './managers.component.scss',

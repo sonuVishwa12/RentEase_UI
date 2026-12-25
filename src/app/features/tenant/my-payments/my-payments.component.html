@@ -14,7 +14,7 @@
     </mat-button-toggle-group>
 
     @if (loading()) {
-      <div class="center"><mat-spinner diameter="40" /></div>
+      <app-skeleton [lines]="5" />
     } @else if (visible().length === 0) {
       <app-empty-state title="No payments to show" icon="payments" message="Payments recorded by your owner or manager appear here." />
     } @else {

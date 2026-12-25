@@ -26,7 +26,7 @@
 <mat-card class="mt">
   <mat-card-content>
     @if (loading()) {
-      <div class="center"><mat-spinner diameter="40" /></div>
+      <app-skeleton [lines]="5" />
     } @else if (buildings().length === 0) {
       <app-empty-state title="No buildings" icon="apartment" message="Rooms belong to a building. Create or get assigned to a building first." />
     } @else if (items().length === 0) {

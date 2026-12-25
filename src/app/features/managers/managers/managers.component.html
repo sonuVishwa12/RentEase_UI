@@ -6,7 +6,7 @@
   <mat-card-header><mat-card-title>All managers</mat-card-title></mat-card-header>
   <mat-card-content>
     @if (loading()) {
-      <div class="center"><mat-spinner diameter="40" /></div>
+      <app-skeleton [lines]="5" />
     } @else if (managers().length === 0) {
       <app-empty-state title="No managers yet" icon="supervisor_account" message="Create a manager, then assign them to a building." />
     } @else {

@@ -33,7 +33,7 @@
 </mat-card>
 
 @if (loading()) {
-  <div class="center"><mat-spinner diameter="48" /></div>
+  <app-skeleton [lines]="5" />
 } @else if (report(); as r) {
   <div class="grid grid-auto mt">
     <mat-card class="stat" style="--i: 0"><span class="stat-value">{{ r.summary.totalPaid | currency: 'INR' : 'symbol' : '1.0-2' }}</span><span class="stat-label">Paid</span></mat-card>

@@ -39,7 +39,7 @@
 <mat-card class="mt">
   <mat-card-content>
     @if (loading()) {
-      <div class="center"><mat-spinner diameter="40" /></div>
+      <app-skeleton [lines]="5" />
     } @else if (!selectedTenant()) {
       <app-empty-state title="No tenants yet" icon="groups" message="Add a tenant first, then record their payments here." />
     } @else if (items().length === 0) {

@@ -24,7 +24,7 @@
 <mat-card class="mt">
   <mat-card-content>
     @if (loading()) {
-      <div class="center"><mat-spinner diameter="40" /></div>
+      <app-skeleton [lines]="5" />
     } @else if (items().length === 0) {
       <app-empty-state title="No tenants found" icon="groups" message="Add a tenant to an available room, or change the filters." />
     } @else {

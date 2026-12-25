@@ -17,6 +17,7 @@ import { PaymentService } from '../../../core/services/payment.service';
 import { currentMonth } from '../../../core/utils/date-utils';
 import { EmptyStateComponent } from '../../../shared/components/empty-state/empty-state.component';
 import { PageHeaderComponent } from '../../../shared/components/page-header/page-header.component';
+import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
 import { StatusChipComponent } from '../../../shared/components/status-chip/status-chip.component';
 
 @Component({
@@ -37,6 +38,7 @@ import { StatusChipComponent } from '../../../shared/components/status-chip/stat
     PageHeaderComponent,
     EmptyStateComponent,
     StatusChipComponent,
+    SkeletonComponent,
   ],
   templateUrl: './report.component.html',
   styleUrl: './report.component.scss',
