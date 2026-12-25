@@ -90,7 +90,10 @@ export const routes: Routes = [
     canActivate: [roleGuard(['TENANT'])],
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
-      { path: 'dashboard', ...page('Tenant home') },
+      {
+        path: 'dashboard',
+        loadComponent: () => import('./features/tenant/tenant-dashboard/tenant-dashboard.component').then(m => m.TenantDashboardComponent),
+      },
       {
         path: 'room',
         loadComponent: () => import('./features/tenant/my-room/my-room.component').then(m => m.MyRoomComponent),

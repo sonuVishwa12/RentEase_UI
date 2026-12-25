@@ -1,32 +1,8 @@
-.dashboard {
-  padding: 24px;
-  max-width: 960px;
-  margin: 0 auto;
+.hero {
+  color: #fff; border-radius: 16px; padding: 32px; min-height: 180px; display: flex; flex-direction: column; justify-content: flex-end;
+  background-image: linear-gradient(to top, rgba(15, 23, 42, .7), rgba(15, 23, 42, .1)), var(--img), linear-gradient(135deg, #1f3864, #2f5597 60%, #5b8def);
+  background-size: cover; background-position: center;
 }
-
-.dashboard-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #ddd;
-  padding-bottom: 12px;
-}
-
-.tenancy-card {
-  margin-top: 20px;
-  padding: 16px;
-  background: #f8f9fa;
-  border-radius: 6px;
-}
-
-.section {
-  margin-top: 20px;
-}
-
-.payment-item {
-  margin-bottom: 8px;
-}
-
-.pay-btn {
-  margin-left: 8px;
-}
+.hero h2 { font: var(--mat-sys-headline-medium); }
+.stat mat-icon { color: var(--mat-sys-primary); }
+.actions { gap: 12px; }

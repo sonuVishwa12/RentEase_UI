@@ -1,28 +1,35 @@
-<div class="dashboard">
-  <header class="dashboard-header">
-    <h2>Tenant Portal</h2>
-    <button (click)="auth.logout()">Logout</button>
-  </header>
+<app-page-header [title]="'Welcome, ' + name()" subtitle="Your room and your rent at a glance" />
 
-  @if (details) {
-    <section class="tenancy-card">
-      <h3>My Tenancy</h3>
-      <p><strong>Building:</strong> {{ details.tenancy.buildingName }} | <strong>Room:</strong> {{ details.tenancy.roomNumber }}</p>
-      <p><strong>Monthly Rent:</strong> {{ details.tenancy.monthlyRent }} | <strong>Status:</strong> {{ details.tenancy.status }}</p>
-    </section>
-  }
+@if (loading()) {
+  <div class="center"><mat-spinner diameter="48" /></div>
+} @else if (detail(); as d) {
+  <div class="hero" [style.--img]="'url(/images/room-hero.jpg)'">
+    <h2>Room {{ d.tenancy.roomNumber }} · {{ d.tenancy.buildingName }}</h2>
+    <p>{{ d.tenancy.roomType.replace('_', ' ') }} · {{ d.tenancy.peopleCount }} people</p>
+  </div>
 
-  <section class="section">
-    <h3>My Payments</h3>
-    <ul>
-      @for (p of payments; track p.id) {
-        <li class="payment-item">
-          {{ p.paymentType }} ({{ p.billingMonth || 'Deposit' }}) — <strong>{{ p.amount }}</strong> [{{ p.status }}]
-          @if (p.status === 'PENDING' && p.paymentType === 'MONTHLY_RENT') {
-            <button (click)="pay(p.id)" class="pay-btn">Pay Rent</button>
-          }
-        </li>
-      }
-    </ul>
-  </section>
-</div>
+  <div class="grid grid-auto mt">
+    <mat-card class="stat">
+      <mat-icon>home</mat-icon>
+      <span class="stat-value">{{ d.tenancy.monthlyRent | currency: 'INR' : 'symbol' : '1.0-0' }}</span>
+      <span class="stat-label">Monthly rent</span>
+    </mat-card>
+    <mat-card class="stat">
+      <mat-icon>event</mat-icon>
+      <span class="stat-value">{{ nextRent() ? (nextRent()!.dueDate | date: 'dd MMM') : 'None' }}</span>
+      <span class="stat-label">Next rent due</span>
+    </mat-card>
+    <mat-card class="stat">
+      <mat-icon>schedule</mat-icon>
+      <span class="stat-value">{{ pendingTotal() | currency: 'INR' : 'symbol' : '1.0-0' }}</span>
+      <span class="stat-label">Pending in total</span>
+    </mat-card>
+  </div>
+
+  <div class="row mt actions">
+    <a mat-flat-button [routerLink]="[home, 'payments']"><mat-icon>payments</mat-icon> Go to my payments</a>
+    <a mat-stroked-button [routerLink]="[home, 'room']"><mat-icon>meeting_room</mat-icon> My room</a>
+  </div>
+} @else {
+  <mat-card><mat-card-content><p class="muted">Your account is not linked to a room yet. Please contact the owner or manager.</p></mat-card-content></mat-card>
+}
