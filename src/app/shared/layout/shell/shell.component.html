@@ -1,39 +1,48 @@
-<mat-toolbar class="topbar">
-  <a class="brand" [routerLink]="[base(), 'dashboard']">
-    <mat-icon>apartment</mat-icon>
-    <span>RentEase</span>
-  </a>
+<mat-sidenav-container class="shell">
+  <mat-sidenav mode="over" class="drawer" [opened]="isMobile() && drawerOpen()" (closedStart)="drawerOpen.set(false)">
+    <div class="drawer-head"><mat-icon>apartment</mat-icon> RentEase</div>
+    <mat-nav-list>
+      @for (item of items(); track item.path) {
+        <a mat-list-item [routerLink]="[base(), item.path]" routerLinkActive="active" (click)="drawerOpen.set(false)">
+          <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+          <span matListItemTitle>{{ item.label }}</span>
+        </a>
+      }
+    </mat-nav-list>
+  </mat-sidenav>
 
-  <nav class="nav" aria-label="Main">
-    @for (item of items(); track item.path) {
-      <a mat-button [routerLink]="[base(), item.path]" routerLinkActive="active">
-        <mat-icon>{{ item.icon }}</mat-icon>
-        {{ item.label }}
-      </a>
-    }
-  </nav>
+  <mat-sidenav-content>
+    <mat-toolbar class="topbar">
+      @if (isMobile()) {
+        <button mat-icon-button type="button" aria-label="Open menu" (click)="drawerOpen.set(true)"><mat-icon>menu</mat-icon></button>
+      }
+      <a class="brand" [routerLink]="[base(), 'dashboard']"><mat-icon>apartment</mat-icon><span>RentEase</span></a>
 
-  <span class="spacer"></span>
+      @if (!isMobile()) {
+        <nav class="nav" aria-label="Main">
+          @for (item of items(); track item.path) {
+            <a mat-button [routerLink]="[base(), item.path]" routerLinkActive="active">
+              <mat-icon>{{ item.icon }}</mat-icon>{{ item.label }}
+            </a>
+          }
+        </nav>
+      }
 
-  <button mat-button class="user-btn" [matMenuTriggerFor]="userMenu">
-    <mat-icon>account_circle</mat-icon>
-    <span class="user-name">{{ user()?.name }}</span>
-    <span class="role-pill">{{ user()?.role }}</span>
-    <mat-icon iconPositionEnd>arrow_drop_down</mat-icon>
-  </button>
-  <mat-menu #userMenu="matMenu">
-    <a mat-menu-item [routerLink]="[base(), 'profile']">
-      <mat-icon>person</mat-icon><span>My profile</span>
-    </a>
-    <mat-divider />
-    <button mat-menu-item (click)="logout()">
-      <mat-icon>logout</mat-icon><span>Logout</span>
-    </button>
-  </mat-menu>
-</mat-toolbar>
+      <span class="spacer"></span>
 
-<main class="content">
-  <router-outlet />
-</main>
+      <button mat-button class="user-btn" [matMenuTriggerFor]="userMenu">
+        <mat-icon>account_circle</mat-icon>
+        <span class="user-name">{{ user()?.name }}</span>
+        <span class="role-pill">{{ user()?.role }}</span>
+      </button>
+      <mat-menu #userMenu="matMenu">
+        <a mat-menu-item [routerLink]="[base(), 'profile']"><mat-icon>person</mat-icon><span>My profile</span></a>
+        <mat-divider />
+        <button mat-menu-item (click)="logout()"><mat-icon>logout</mat-icon><span>Logout</span></button>
+      </mat-menu>
+    </mat-toolbar>
 
-<footer class="footer">RentEase · Building tenant and rent management</footer>
+    <main class="content"><router-outlet /></main>
+    <footer class="footer">RentEase · Building tenant and rent management</footer>
+  </mat-sidenav-content>
+</mat-sidenav-container>
