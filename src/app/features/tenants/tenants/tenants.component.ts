@@ -14,6 +14,7 @@ import { BuildingService } from '../../../core/services/building.service';
 import { TenantService } from '../../../core/services/tenant.service';
 import { EmptyStateComponent } from '../../../shared/components/empty-state/empty-state.component';
 import { PageHeaderComponent } from '../../../shared/components/page-header/page-header.component';
+import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
 import { StatusChipComponent } from '../../../shared/components/status-chip/status-chip.component';
 import { MoveOutDialogComponent } from '../move-out-dialog/move-out-dialog.component';
 
@@ -32,6 +33,7 @@ import { MoveOutDialogComponent } from '../move-out-dialog/move-out-dialog.compo
     PageHeaderComponent,
     EmptyStateComponent,
     StatusChipComponent,
+    SkeletonComponent,
   ],
   templateUrl: './tenants.component.html',
   styleUrl: './tenants.component.scss',

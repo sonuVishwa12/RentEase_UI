@@ -12,6 +12,7 @@ import { AuthService } from '../../../core/services/auth.service';
 import { PaymentService } from '../../../core/services/payment.service';
 import { EmptyStateComponent } from '../../../shared/components/empty-state/empty-state.component';
 import { PageHeaderComponent } from '../../../shared/components/page-header/page-header.component';
+import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
 import { StatusChipComponent } from '../../../shared/components/status-chip/status-chip.component';
 import { PayRentDialogComponent } from '../pay-rent-dialog/pay-rent-dialog.component';
 
@@ -30,6 +31,7 @@ import { PayRentDialogComponent } from '../pay-rent-dialog/pay-rent-dialog.compo
     PageHeaderComponent,
     EmptyStateComponent,
     StatusChipComponent,
+    SkeletonComponent,
   ],
   templateUrl: './my-payments.component.html',
   styleUrl: './my-payments.component.scss',

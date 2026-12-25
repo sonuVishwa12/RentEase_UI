@@ -12,6 +12,7 @@ import { NotifyService } from '../../../core/services/notify.service';
 import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialog/confirm-dialog.component';
 import { EmptyStateComponent } from '../../../shared/components/empty-state/empty-state.component';
 import { PageHeaderComponent } from '../../../shared/components/page-header/page-header.component';
+import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
 import { BuildingDialogComponent } from '../building-dialog/building-dialog.component';
 
 @Component({
@@ -25,6 +26,7 @@ import { BuildingDialogComponent } from '../building-dialog/building-dialog.comp
     MatProgressSpinnerModule,
     PageHeaderComponent,
     EmptyStateComponent,
+    SkeletonComponent,
   ],
   templateUrl: './buildings.component.html',
   styleUrl: './buildings.component.scss',

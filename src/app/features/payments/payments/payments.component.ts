@@ -16,6 +16,7 @@ import { TenantService } from '../../../core/services/tenant.service';
 import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialog/confirm-dialog.component';
 import { EmptyStateComponent } from '../../../shared/components/empty-state/empty-state.component';
 import { PageHeaderComponent } from '../../../shared/components/page-header/page-header.component';
+import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
 import { StatusChipComponent } from '../../../shared/components/status-chip/status-chip.component';
 import { MarkPaidDialogComponent } from '../mark-paid-dialog/mark-paid-dialog.component';
 import { PaymentDialogComponent } from '../payment-dialog/payment-dialog.component';
@@ -36,6 +37,7 @@ import { PaymentDialogComponent } from '../payment-dialog/payment-dialog.compone
     PageHeaderComponent,
     EmptyStateComponent,
     StatusChipComponent,
+    SkeletonComponent,
   ],
   templateUrl: './payments.component.html',
   styleUrl: './payments.component.scss',
