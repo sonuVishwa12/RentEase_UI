@@ -1,0 +1,38 @@
+<app-page-header title="My room" subtitle="Your home and your rental terms" />
+
+@if (loading()) {
+  <div class="center"><mat-spinner diameter="48" /></div>
+} @else if (detail(); as d) {
+  <div class="hero" [style.--img]="'url(/images/room-hero.jpg)'">
+    <h2>Room {{ d.tenancy.roomNumber }} · {{ d.tenancy.roomType.replace('_', ' ') }}</h2>
+    <p>{{ d.tenancy.buildingName }}</p>
+  </div>
+
+  <div class="grid grid-2 mt">
+    <mat-card>
+      <mat-card-header><mat-card-title>Rental terms</mat-card-title><app-status-chip [value]="d.tenancy.status" /></mat-card-header>
+      <mat-card-content>
+        <dl class="info">
+          <div><dt>Monthly rent</dt><dd>{{ d.tenancy.monthlyRent | currency: 'INR' : 'symbol' : '1.0-2' }}</dd></div>
+          <div><dt>Deposit</dt><dd>{{ d.tenancy.depositAmount | currency: 'INR' : 'symbol' : '1.0-2' }}</dd></div>
+          <div><dt>Moved in</dt><dd>{{ d.tenancy.moveInDate | date: 'dd MMM yyyy' }}</dd></div>
+          <div><dt>Moved out</dt><dd>{{ d.tenancy.moveOutDate ? (d.tenancy.moveOutDate | date: 'dd MMM yyyy') : '-' }}</dd></div>
+        </dl>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card>
+      <mat-card-header><mat-card-title>Household</mat-card-title></mat-card-header>
+      <mat-card-content>
+        <dl class="info">
+          <div><dt>Name</dt><dd>{{ d.name }}</dd></div>
+          <div><dt>Tenant type</dt><dd>{{ d.tenantType }}</dd></div>
+          <div><dt>People living here</dt><dd>{{ d.tenancy.peopleCount }}</dd></div>
+          <div><dt>Contact</dt><dd>{{ d.phone || d.email }}</dd></div>
+        </dl>
+      </mat-card-content>
+    </mat-card>
+  </div>
+} @else {
+  <app-empty-state title="No room found" icon="meeting_room" message="Your account is not linked to a room yet. Please contact the owner or manager." />
+}
