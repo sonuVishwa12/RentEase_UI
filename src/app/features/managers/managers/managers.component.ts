@@ -8,7 +8,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectModule } from '@angular/material/select';
 import { MatTableModule } from '@angular/material/table';
-import { forkJoin } from 'rxjs';
+import { forkJoin, of } from 'rxjs';
 import { BuildingManagerResponse, BuildingResponse, UserResponse } from '../../../core/models/api.models';
 import { BuildingService } from '../../../core/services/building.service';
 import { NotifyService } from '../../../core/services/notify.service';
@@ -45,12 +45,13 @@ export class ManagersComponent implements OnInit {
   private dialog = inject(MatDialog);
   private notify = inject(NotifyService);
 
-  readonly managerColumns = ['name', 'email', 'phone', 'actions'];
+  readonly managerColumns = ['name', 'email', 'phone', 'status', 'actions'];
   readonly assignedColumns = ['manager', 'email', 'assignedOn', 'actions'];
 
   managers = signal<UserResponse[]>([]);
   buildings = signal<BuildingResponse[]>([]);
   assigned = signal<BuildingManagerResponse[]>([]);
+  assignedManagerIds = signal<Set<number>>(new Set());
   selectedBuildingId = signal<number | null>(null);
   loading = signal(true);
 
@@ -59,9 +60,24 @@ export class ManagersComponent implements OnInit {
       next: r => {
         this.managers.set(r.managers.content);
         this.buildings.set(r.buildings.content);
+        this.refreshAssignedIds(r.buildings.content);
         this.loading.set(false);
       },
       error: () => this.loading.set(false),
+    });
+  }
+
+  refreshAssignedIds(buildings = this.buildings()) {
+    if (buildings.length === 0) {
+      this.assignedManagerIds.set(new Set());
+      return;
+    }
+    forkJoin(buildings.map(b => this.buildingApi.listManagers(b.id))).subscribe(lists => {
+      const ids = new Set<number>();
+      for (const list of lists) {
+        for (const bm of list) ids.add(bm.managerId);
+      }
+      this.assignedManagerIds.set(ids);
     });
   }
 
