@@ -1,4 +1,11 @@
-.auth-layout { min-height: 100vh; display: grid; grid-template-columns: 1.1fr 1fr; }
+.auth-layout {
+  color-scheme: light;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  color: var(--mat-sys-on-surface);
+  background: var(--mat-sys-surface);
+}
 
 .hero {
   position: relative; color: #fff; display: flex; flex-direction: column; justify-content: flex-end; padding: 48px;
