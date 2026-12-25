@@ -19,6 +19,7 @@ import { PageHeaderComponent } from '../../../shared/components/page-header/page
 import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
 import { AssignManagerDialogComponent } from '../assign-manager-dialog/assign-manager-dialog.component';
 import { ManagerDialogComponent } from '../manager-dialog/manager-dialog.component';
+import { ManagerEditDialogComponent } from '../manager-edit-dialog/manager-edit-dialog.component';
 
 @Component({
   selector: 'app-managers',
@@ -83,6 +84,35 @@ export class ManagersComponent implements OnInit {
 
   reloadManagers() {
     this.users.listManagers().subscribe(p => this.managers.set(p.content));
+  }
+
+  editManager(m: UserResponse) {
+    this.dialog
+      .open(ManagerEditDialogComponent, { data: m, width: '480px', maxWidth: '95vw' })
+      .afterClosed()
+      .subscribe(updated => {
+        if (updated) this.reloadManagers();
+      });
+  }
+
+  deleteManager(m: UserResponse) {
+    this.dialog
+      .open(ConfirmDialogComponent, {
+        data: {
+          title: 'Delete manager',
+          message: `Permanently delete ${m.name}? Remove any building assignments first.`,
+          confirmText: 'Delete',
+          danger: true,
+        },
+      })
+      .afterClosed()
+      .subscribe(ok => {
+        if (!ok) return;
+        this.users.deleteManager(m.id).subscribe(() => {
+          this.notify.success('Manager deleted');
+          this.reloadManagers();
+        });
+      });
   }
 
   openCreate() {

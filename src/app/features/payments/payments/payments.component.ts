@@ -1,5 +1,5 @@
 import { CurrencyPipe, DatePipe } from '@angular/common';
-import { Component, OnInit, inject, input, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, input, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatDialog } from '@angular/material/dialog';
@@ -55,9 +55,42 @@ export class PaymentsComponent implements OnInit {
   current = signal<TenantListItem[]>([]);
   former = signal<TenantListItem[]>([]);
   items = signal<PaymentResponse[]>([]);
+  selectedBuilding = signal<number | null>(null);
+  selectedRoom = signal<number | null>(null);
   selectedTenant = signal<number | null>(null);
   statusFilter = signal<PaymentStatus | ''>('');
   loading = signal(true);
+
+  buildings = computed(() => {
+    const map = new Map<number, string>();
+    for (const t of [...this.current(), ...this.former()]) {
+      if (!map.has(t.buildingId)) map.set(t.buildingId, t.buildingName);
+    }
+    return Array.from(map.entries()).map(([id, name]) => ({ id, name }));
+  });
+
+  rooms = computed(() => {
+    const bId = this.selectedBuilding();
+    const map = new Map<number, string>();
+    for (const t of [...this.current(), ...this.former()]) {
+      if (bId == null || t.buildingId === bId) {
+        if (!map.has(t.roomId)) map.set(t.roomId, t.roomNumber);
+      }
+    }
+    return Array.from(map.entries()).map(([id, roomNumber]) => ({ id, roomNumber }));
+  });
+
+  filteredCurrent = computed(() => {
+    const bId = this.selectedBuilding();
+    const rId = this.selectedRoom();
+    return this.current().filter(t => (bId == null || t.buildingId === bId) && (rId == null || t.roomId === rId));
+  });
+
+  filteredFormer = computed(() => {
+    const bId = this.selectedBuilding();
+    const rId = this.selectedRoom();
+    return this.former().filter(t => (bId == null || t.buildingId === bId) && (rId == null || t.roomId === rId));
+  });
 
   ngOnInit() {
     forkJoin({
@@ -71,6 +104,8 @@ export class PaymentsComponent implements OnInit {
         const all = [...r.current.content, ...r.former.content];
         const start = all.find(t => t.id === wanted) ?? r.current.content[0] ?? all[0];
         if (start) {
+          this.selectedBuilding.set(start.buildingId);
+          this.selectedRoom.set(start.roomId);
           this.selectedTenant.set(start.id);
           this.load();
         } else {
@@ -79,6 +114,29 @@ export class PaymentsComponent implements OnInit {
       },
       error: () => this.loading.set(false),
     });
+  }
+
+  onBuilding(buildingId: number | null) {
+    this.selectedBuilding.set(buildingId);
+    this.selectedRoom.set(null);
+    const next = this.filteredCurrent()[0] ?? this.filteredFormer()[0] ?? null;
+    this.selectedTenant.set(next ? next.id : null);
+    if (next) {
+      this.load();
+    } else {
+      this.items.set([]);
+    }
+  }
+
+  onRoom(roomId: number | null) {
+    this.selectedRoom.set(roomId);
+    const next = this.filteredCurrent()[0] ?? this.filteredFormer()[0] ?? null;
+    this.selectedTenant.set(next ? next.id : null);
+    if (next) {
+      this.load();
+    } else {
+      this.items.set([]);
+    }
   }
 
   onTenant(id: number) {

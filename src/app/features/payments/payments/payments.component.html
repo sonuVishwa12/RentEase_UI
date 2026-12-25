@@ -6,20 +6,38 @@
 
 <mat-card>
   <mat-card-content class="row filters">
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>Building</mat-label>
+      <mat-select [value]="selectedBuilding()" (selectionChange)="onBuilding($event.value)">
+        <mat-option [value]="null">All buildings</mat-option>
+        @for (b of buildings(); track b.id) {
+          <mat-option [value]="b.id">{{ b.name }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>Room</mat-label>
+      <mat-select [value]="selectedRoom()" (selectionChange)="onRoom($event.value)">
+        <mat-option [value]="null">All rooms</mat-option>
+        @for (r of rooms(); track r.id) {
+          <mat-option [value]="r.id">Room {{ r.roomNumber }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
     <mat-form-field appearance="outline" subscriptSizing="dynamic" class="tenant-select">
       <mat-label>Tenant</mat-label>
       <mat-select [value]="selectedTenant()" (selectionChange)="onTenant($event.value)">
-        @if (current().length) {
+        @if (filteredCurrent().length) {
           <mat-optgroup label="Current tenants">
-            @for (t of current(); track t.id) {
-              <mat-option [value]="t.id">{{ t.name }} · {{ t.buildingName }} {{ t.roomNumber }}</mat-option>
+            @for (t of filteredCurrent(); track t.id) {
+              <mat-option [value]="t.id">{{ t.name }}</mat-option>
             }
           </mat-optgroup>
         }
-        @if (former().length) {
+        @if (filteredFormer().length) {
           <mat-optgroup label="Moved out">
-            @for (t of former(); track t.id) {
-              <mat-option [value]="t.id">{{ t.name }} · {{ t.buildingName }} {{ t.roomNumber }}</mat-option>
+            @for (t of filteredFormer(); track t.id) {
+              <mat-option [value]="t.id">{{ t.name }}</mat-option>
             }
           </mat-optgroup>
         }
