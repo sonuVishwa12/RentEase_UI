@@ -13,4 +13,10 @@ export class UserService {
   listManagers(page = 0, size = 100) {
     return this.http.get<PageResponse<UserResponse>>(`${this.url}/managers`, { params: toParams({ page, size }) });
   }
+  updateManager(id: number, dto: { name?: string; phone?: string }) {
+    return this.http.put<UserResponse>(`${this.url}/managers/${id}`, dto);
+  }
+  deleteManager(id: number) {
+    return this.http.delete<void>(`${this.url}/managers/${id}`);
+  }
 }
