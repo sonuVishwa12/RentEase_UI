@@ -13,3 +13,8 @@
 .auth-card { width: min(440px, 100%); padding: 16px 8px; }
 .auth-card form { margin-top: 16px; }
 .switch { margin-top: 16px; text-align: center; }
+
+@media (max-width: 800px) {
+  .auth-layout { grid-template-columns: 1fr; }
+  .hero { display: none; }
+}
