@@ -72,7 +72,11 @@ export class MyPaymentsComponent implements OnInit {
 
   /** Only a pending monthly rent can be paid by the tenant. */
   canPay(p: PaymentResponse) {
-    return p.status === 'PENDING' && p.paymentType === 'MONTHLY_RENT';
+    return p.status === 'PENDING' && (
+      p.paymentType === 'MONTHLY_RENT' ||
+      p.paymentType === 'WATER_BILL' ||
+      p.paymentType === 'ELECTRICITY_BILL'
+    );
   }
 
   pay(p: PaymentResponse) {
