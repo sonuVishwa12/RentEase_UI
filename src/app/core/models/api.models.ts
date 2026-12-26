@@ -48,7 +48,7 @@ export interface PageResponse<T> {
 }
 
 export interface BuildingRequest { name: string; location: string; }
-export interface BuildingResponse { id: number; name: string; location: string; ownerId: number; }
+export interface BuildingResponse { id: number; name: string; location: string; ownerId: number; imageBase64?: string | null; }
 
 export interface BuildingManagerResponse {
   id: number; buildingId: number; managerId: number; managerName: string;

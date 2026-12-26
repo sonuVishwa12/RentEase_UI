@@ -17,7 +17,7 @@
   <div class="grid grid-auto">
     @for (b of items(); track b.id; let i = $index) {
       <mat-card class="building" [style.--i]="i">
-        <div class="img" [style.--img]="imgFor(b.id)"></div>
+        <div class="img" [style.--img]="imgFor(b)"></div>
         <mat-card-header>
           <mat-card-title>{{ b.name }}</mat-card-title>
           <mat-card-subtitle>{{ b.location }}</mat-card-subtitle>

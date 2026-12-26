@@ -59,8 +59,12 @@ export class BuildingsComponent implements OnInit {
   }
 
   /** Picks one of 4 pictures by id. The pictures are added in task P5; until then the gradient shows. */
-  imgFor(id: number) {
-    return `url(/images/building-${(id % 4) + 1}.jpg)`;
+  imgFor(b: BuildingResponse) {
+    if (b.imageBase64) {
+      const src = b.imageBase64.startsWith('data:') ? b.imageBase64 : `data:image/jpeg;base64,${b.imageBase64}`;
+      return `url(${src})`;
+    }
+    return `url(/images/building-${(b.id % 4) + 1}.jpg)`;
   }
 
   openForm(building: BuildingResponse | null = null) {
