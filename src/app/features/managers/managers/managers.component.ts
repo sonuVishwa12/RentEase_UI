@@ -135,7 +135,10 @@ export class ManagersComponent implements OnInit {
       })
       .afterClosed()
       .subscribe(ok => {
-        if (ok) this.refreshAssigned();
+        if (ok) {
+          this.refreshAssigned();
+          this.refreshAssignedIds();
+        }
       });
   }
 
@@ -169,6 +172,7 @@ export class ManagersComponent implements OnInit {
         this.buildingApi.removeManager(link.buildingId, link.managerId).subscribe(() => {
           this.notify.success('Manager removed');
           this.refreshAssigned();
+          this.refreshAssignedIds();
         });
       });
   }

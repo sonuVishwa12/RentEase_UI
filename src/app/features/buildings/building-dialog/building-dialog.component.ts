@@ -24,17 +24,26 @@ export class BuildingDialogComponent {
   readonly building = inject<BuildingResponse | null>(MAT_DIALOG_DATA); // null = add, a building = edit
 
   saving = signal(false);
+  imageBase64 = signal<string | null>(this.building?.imageBase64 ?? null);
   form = this.fb.nonNullable.group({
     name: [this.building?.name ?? '', [Validators.required, Validators.maxLength(150)]],
     location: [this.building?.location ?? '', [Validators.required, Validators.maxLength(255)]],
   });
+
+  onFileSelected(event: Event) {
+    const file = (event.target as HTMLInputElement).files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => this.imageBase64.set(reader.result as string);
+    reader.readAsDataURL(file);
+  }
 
   save() {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
     }
-    const dto = this.form.getRawValue();
+    const dto = { ...this.form.getRawValue(), imageBase64: this.imageBase64() ?? undefined };
     this.saving.set(true);
     const request = this.building ? this.api.update(this.building.id, dto) : this.api.create(dto);
     request.subscribe({
