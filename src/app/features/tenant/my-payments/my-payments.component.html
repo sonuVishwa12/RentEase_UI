@@ -1,59 +1,85 @@
-<app-page-header title="My payments" subtitle="Your deposit, rent and bills">
-  <mat-card class="pending-card">
-    <span class="muted">Pending</span>
+<app-page-header title="My payments" subtitle="Monthly rent, electricity, water and deposit records">
+  <div class="pending-pill">
+    <span class="muted">Total pending</span>
     <strong>{{ pendingTotal() | currency: 'INR' : 'symbol' : '1.0-2' }}</strong>
-  </mat-card>
+  </div>
 </app-page-header>
 
-<mat-card>
-  <mat-card-content>
+<mat-card class="filter-card">
+  <div class="filter-row">
+    <div class="filter-head">
+      <mat-icon>tune</mat-icon>
+      <span>Filter by status</span>
+    </div>
     <mat-button-toggle-group [value]="filter()" (change)="filter.set($event.value)" aria-label="Filter payments">
       <mat-button-toggle value="ALL">All</mat-button-toggle>
       <mat-button-toggle value="PENDING">Pending</mat-button-toggle>
       <mat-button-toggle value="PAID">Paid</mat-button-toggle>
     </mat-button-toggle-group>
-
-    @if (loading()) {
-      <app-skeleton [lines]="5" />
-    } @else if (visible().length === 0) {
-      <app-empty-state title="No payments to show" icon="payments" message="Payments recorded by your owner or manager appear here." />
-    } @else {
-      <div class="table-wrap mt">
-        <table mat-table [dataSource]="visible()" class="full-width stack-table">
-          <ng-container matColumnDef="type">
-            <th mat-header-cell *matHeaderCellDef>Type</th>
-            <td mat-cell *matCellDef="let p" data-label="Type">{{ p.paymentType.replaceAll('_', ' ') }}</td>
-          </ng-container>
-          <ng-container matColumnDef="month">
-            <th mat-header-cell *matHeaderCellDef>Month</th>
-            <td mat-cell *matCellDef="let p" data-label="Month">{{ p.billingMonth || '-' }}</td>
-          </ng-container>
-          <ng-container matColumnDef="amount">
-            <th mat-header-cell *matHeaderCellDef>Amount</th>
-            <td mat-cell *matCellDef="let p" data-label="Amount">{{ p.amount | currency: 'INR' : 'symbol' : '1.0-2' }}</td>
-          </ng-container>
-          <ng-container matColumnDef="due">
-            <th mat-header-cell *matHeaderCellDef>Due</th>
-            <td mat-cell *matCellDef="let p" data-label="Due">{{ p.dueDate | date: 'dd MMM yyyy' }}</td>
-          </ng-container>
-          <ng-container matColumnDef="status">
-            <th mat-header-cell *matHeaderCellDef>Status</th>
-            <td mat-cell *matCellDef="let p" data-label="Status"><app-status-chip [value]="p.status" /></td>
-          </ng-container>
-          <ng-container matColumnDef="actions">
-            <th mat-header-cell *matHeaderCellDef></th>
-            <td mat-cell *matCellDef="let p" data-label="" class="right">
-              @if (canPay(p)) {
-                <button mat-flat-button type="button" (click)="pay(p)"><mat-icon>payments</mat-icon> Pay rent</button>
-              } @else if (p.status === 'PAID') {
-                <span class="muted">{{ p.paymentDate | date: 'dd MMM yyyy' }}</span>
-              }
-            </td>
-          </ng-container>
-          <tr mat-header-row *matHeaderRowDef="columns"></tr>
-          <tr mat-row *matRowDef="let row; columns: columns"></tr>
-        </table>
-      </div>
-    }
-  </mat-card-content>
+  </div>
 </mat-card>
+
+@if (loading()) {
+  <mat-card class="mt"><mat-card-content><app-skeleton [lines]="5" /></mat-card-content></mat-card>
+} @else if (groups().length === 0) {
+  <mat-card class="mt">
+    <app-empty-state title="No payments to show" icon="payments" message="Payments recorded by your owner or manager appear here." />
+  </mat-card>
+} @else {
+  <div class="groups">
+    @for (g of groups(); track g.type) {
+      <mat-card class="group-card" [class]="g.tone">
+        <div class="group-head">
+          <div class="group-title">
+            <span class="icon-circle"><mat-icon>{{ g.icon }}</mat-icon></span>
+            <div>
+              <h2>{{ g.title }}</h2>
+              <small>{{ g.items.length }} {{ g.items.length === 1 ? 'record' : 'records' }}</small>
+            </div>
+          </div>
+          @if (g.pendingTotal > 0) {
+            <span class="due-pill">Pending: {{ money(g.pendingTotal) }}</span>
+          } @else {
+            <span class="clear-pill">All paid</span>
+          }
+        </div>
+
+        <div class="table-wrap">
+          <table mat-table [dataSource]="g.items" class="full-width stack-table">
+            <ng-container matColumnDef="month">
+              <th mat-header-cell *matHeaderCellDef>Month</th>
+              <td mat-cell *matCellDef="let p" data-label="Month"><strong>{{ p.billingMonth || 'One-time' }}</strong></td>
+            </ng-container>
+            <ng-container matColumnDef="amount">
+              <th mat-header-cell *matHeaderCellDef>Amount</th>
+              <td mat-cell *matCellDef="let p" data-label="Amount">{{ p.amount | currency: 'INR' : 'symbol' : '1.0-2' }}</td>
+            </ng-container>
+            <ng-container matColumnDef="due">
+              <th mat-header-cell *matHeaderCellDef>Due date</th>
+              <td mat-cell *matCellDef="let p" data-label="Due">
+                {{ p.dueDate | date: 'dd MMM yyyy' }}
+                @if (isOverdue(p)) { <span class="overdue">Overdue</span> }
+              </td>
+            </ng-container>
+            <ng-container matColumnDef="status">
+              <th mat-header-cell *matHeaderCellDef>Status</th>
+              <td mat-cell *matCellDef="let p" data-label="Status"><app-status-chip [value]="p.status" /></td>
+            </ng-container>
+            <ng-container matColumnDef="actions">
+              <th mat-header-cell *matHeaderCellDef></th>
+              <td mat-cell *matCellDef="let p" data-label="" class="right">
+                @if (canPay(p)) {
+                  <button mat-flat-button type="button" (click)="pay(p)"><mat-icon>payments</mat-icon> Pay now</button>
+                } @else if (p.status === 'PAID') {
+                  <span class="muted">Paid {{ p.paymentDate | date: 'dd MMM yyyy' }}</span>
+                }
+              </td>
+            </ng-container>
+            <tr mat-header-row *matHeaderRowDef="columns"></tr>
+            <tr mat-row *matRowDef="let row; columns: columns"></tr>
+          </table>
+        </div>
+      </mat-card>
+    }
+  </div>
+}

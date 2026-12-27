@@ -9,10 +9,12 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectModule } from '@angular/material/select';
 import { MatTableModule } from '@angular/material/table';
 import { forkJoin } from 'rxjs';
-import { PaymentResponse, PaymentStatus, TenantListItem } from '../../../core/models/api.models';
+import { PaymentResponse, PaymentStatus, PaymentType, TenantListItem } from '../../../core/models/api.models';
 import { NotifyService } from '../../../core/services/notify.service';
 import { PaymentService } from '../../../core/services/payment.service';
 import { TenantService } from '../../../core/services/tenant.service';
+import { today } from '../../../core/utils/date-utils';
+import { formatMoney } from '../../../core/utils/math-utils';
 import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialog/confirm-dialog.component';
 import { EmptyStateComponent } from '../../../shared/components/empty-state/empty-state.component';
 import { PageHeaderComponent } from '../../../shared/components/page-header/page-header.component';
@@ -21,36 +23,38 @@ import { StatusChipComponent } from '../../../shared/components/status-chip/stat
 import { MarkPaidDialogComponent } from '../mark-paid-dialog/mark-paid-dialog.component';
 import { PaymentDialogComponent } from '../payment-dialog/payment-dialog.component';
 
+interface BillGroup {
+  type: PaymentType;
+  title: string;
+  icon: string;
+  tone: 'blue' | 'orange' | 'cyan' | 'purple';
+  items: PaymentResponse[];
+  pendingTotal: number;
+}
+
 @Component({
   selector: 'app-payments',
   standalone: true,
   imports: [
-    CurrencyPipe,
-    DatePipe,
-    MatButtonModule,
-    MatCardModule,
-    MatIconModule,
-    MatTableModule,
-    MatFormFieldModule,
-    MatSelectModule,
-    MatProgressSpinnerModule,
-    PageHeaderComponent,
-    EmptyStateComponent,
-    StatusChipComponent,
-    SkeletonComponent,
+    CurrencyPipe, DatePipe,
+    MatButtonModule, MatCardModule, MatIconModule, MatTableModule,
+    MatFormFieldModule, MatSelectModule, MatProgressSpinnerModule,
+    PageHeaderComponent, EmptyStateComponent, StatusChipComponent, SkeletonComponent,
   ],
   templateUrl: './payments.component.html',
   styleUrl: './payments.component.scss',
 })
 export class PaymentsComponent implements OnInit {
-  tenantId = input<string>(); // from ?tenantId=
+  tenantId = input<string>();
 
   private tenantApi = inject(TenantService);
   private api = inject(PaymentService);
   private dialog = inject(MatDialog);
   private notify = inject(NotifyService);
 
-  readonly columns = ['type', 'month', 'amount', 'due', 'paidOn', 'status', 'reference', 'actions'];
+  readonly columns = ['month', 'amount', 'due', 'paidOn', 'status', 'reference', 'actions'];
+  readonly money = formatMoney;
+  private readonly todayText = today();
 
   current = signal<TenantListItem[]>([]);
   former = signal<TenantListItem[]>([]);
@@ -73,8 +77,8 @@ export class PaymentsComponent implements OnInit {
     const bId = this.selectedBuilding();
     const map = new Map<number, string>();
     for (const t of [...this.current(), ...this.former()]) {
-      if (bId == null || t.buildingId === bId) {
-        if (!map.has(t.roomId)) map.set(t.roomId, t.roomNumber);
+      if ((bId == null || t.buildingId === bId) && !map.has(t.roomId)) {
+        map.set(t.roomId, t.roomNumber);
       }
     }
     return Array.from(map.entries()).map(([id, roomNumber]) => ({ id, roomNumber }));
@@ -91,6 +95,29 @@ export class PaymentsComponent implements OnInit {
     const rId = this.selectedRoom();
     return this.former().filter(t => (bId == null || t.buildingId === bId) && (rId == null || t.roomId === rId));
   });
+
+  groups = computed<BillGroup[]>(() => {
+    const defs: { type: PaymentType; title: string; icon: string; tone: BillGroup['tone'] }[] = [
+      { type: 'MONTHLY_RENT', title: 'Monthly rent', icon: 'home', tone: 'blue' },
+      { type: 'ELECTRICITY_BILL', title: 'Electricity bills', icon: 'bolt', tone: 'orange' },
+      { type: 'WATER_BILL', title: 'Water bills', icon: 'water_drop', tone: 'cyan' },
+      { type: 'DEPOSIT', title: 'Security deposit', icon: 'savings', tone: 'purple' },
+    ];
+    const all = this.items();
+    return defs
+      .map(d => {
+        const list = all
+          .filter(p => p.paymentType === d.type)
+          .sort((a, b) => (b.billingMonth ?? b.dueDate).localeCompare(a.billingMonth ?? a.dueDate));
+        const pendingTotal = list.filter(p => p.status === 'PENDING').reduce((sum, p) => sum + p.amount, 0);
+        return { ...d, items: list, pendingTotal };
+      })
+      .filter(g => g.items.length > 0);
+  });
+
+  isOverdue(p: PaymentResponse) {
+    return p.status === 'PENDING' && p.dueDate < this.todayText;
+  }
 
   ngOnInit() {
     forkJoin({
@@ -121,22 +148,16 @@ export class PaymentsComponent implements OnInit {
     this.selectedRoom.set(null);
     const next = this.filteredCurrent()[0] ?? this.filteredFormer()[0] ?? null;
     this.selectedTenant.set(next ? next.id : null);
-    if (next) {
-      this.load();
-    } else {
-      this.items.set([]);
-    }
+    if (next) this.load();
+    else this.items.set([]);
   }
 
   onRoom(roomId: number | null) {
     this.selectedRoom.set(roomId);
     const next = this.filteredCurrent()[0] ?? this.filteredFormer()[0] ?? null;
     this.selectedTenant.set(next ? next.id : null);
-    if (next) {
-      this.load();
-    } else {
-      this.items.set([]);
-    }
+    if (next) this.load();
+    else this.items.set([]);
   }
 
   onTenant(id: number) {
@@ -153,7 +174,7 @@ export class PaymentsComponent implements OnInit {
     const id = this.selectedTenant();
     if (!id) return;
     this.loading.set(true);
-    this.api.listForTenant(id, { status: this.statusFilter() || null }).subscribe({
+    this.api.listForTenant(id, { status: this.statusFilter() || null, size: 100 }).subscribe({
       next: page => {
         this.items.set(page.content);
         this.loading.set(false);
