@@ -1,36 +1,107 @@
-<app-page-header title="My room" subtitle="Your home and your rental terms" />
-
 @if (loading()) {
   <div class="center"><mat-spinner diameter="48" /></div>
 } @else if (detail(); as d) {
-  <div class="hero" [style.--img]="'url(/images/room-hero.jpg)'">
-    <h2>Room {{ d.tenancy.roomNumber }} · {{ d.tenancy.roomType.replace('_', ' ') }}</h2>
-    <p>{{ d.tenancy.buildingName }}</p>
+  <section class="banner">
+    <div class="banner-text">
+      <div class="title-row">
+        <h1>Room {{ d.tenancy.roomNumber }}</h1>
+        <app-status-chip [value]="d.tenancy.status" />
+      </div>
+      <p>{{ d.tenancy.buildingName }} · {{ d.tenancy.roomType.replace('_', ' ') }}</p>
+      <div class="actions">
+        <a mat-flat-button [routerLink]="[home, 'payments']"><mat-icon>payments</mat-icon> Go to my payments</a>
+        <a mat-stroked-button [routerLink]="[home, 'dashboard']"><mat-icon>dashboard</mat-icon> Back to dashboard</a>
+      </div>
+    </div>
+    <img class="art" src="/images/welcome-banner-buildings.svg" alt="" />
+  </section>
+
+  <div class="stats">
+    <mat-card class="stat-card blue" style="--i: 0">
+      <div class="icon-circle"><mat-icon>payments</mat-icon></div>
+      <div>
+        <div class="stat-value">{{ money(d.tenancy.monthlyRent) }}</div>
+        <div class="stat-label">Monthly rent</div>
+      </div>
+    </mat-card>
+    <mat-card class="stat-card green" style="--i: 1">
+      <div class="icon-circle"><mat-icon>savings</mat-icon></div>
+      <div>
+        <div class="stat-value">{{ money(d.tenancy.depositAmount) }}</div>
+        <div class="stat-label">Security deposit</div>
+      </div>
+    </mat-card>
+    <mat-card class="stat-card purple" style="--i: 2">
+      <div class="icon-circle"><mat-icon>calendar_month</mat-icon></div>
+      <div>
+        <div class="stat-value">{{ stayDuration() }}</div>
+        <div class="stat-label">Stay duration</div>
+      </div>
+    </mat-card>
+    <mat-card class="stat-card orange" style="--i: 3">
+      <div class="icon-circle"><mat-icon>groups</mat-icon></div>
+      <div>
+        <div class="stat-value">{{ d.tenancy.peopleCount }}</div>
+        <div class="stat-label">People staying</div>
+      </div>
+    </mat-card>
   </div>
 
-  <div class="grid grid-2 mt">
-    <mat-card>
-      <mat-card-header><mat-card-title>Rental terms</mat-card-title><app-status-chip [value]="d.tenancy.status" /></mat-card-header>
-      <mat-card-content>
-        <dl class="info">
-          <div><dt>Monthly rent</dt><dd>{{ d.tenancy.monthlyRent | currency: 'INR' : 'symbol' : '1.0-2' }}</dd></div>
-          <div><dt>Deposit</dt><dd>{{ d.tenancy.depositAmount | currency: 'INR' : 'symbol' : '1.0-2' }}</dd></div>
-          <div><dt>Moved in</dt><dd>{{ d.tenancy.moveInDate | date: 'dd MMM yyyy' }}</dd></div>
-          <div><dt>Moved out</dt><dd>{{ d.tenancy.moveOutDate ? (d.tenancy.moveOutDate | date: 'dd MMM yyyy') : '-' }}</dd></div>
-        </dl>
-      </mat-card-content>
+  <div class="main-grid">
+    <mat-card class="panel">
+      <div class="head">
+        <div class="head-title">
+          <mat-icon>description</mat-icon>
+          <h2>Rental terms</h2>
+        </div>
+        <app-status-chip [value]="d.tenancy.status" />
+      </div>
+
+      <ul class="rows">
+        <li><span class="lbl"><mat-icon>apartment</mat-icon> Building</span><strong>{{ d.tenancy.buildingName }}</strong></li>
+        <li><span class="lbl"><mat-icon>meeting_room</mat-icon> Room number</span><strong>{{ d.tenancy.roomNumber }}</strong></li>
+        <li><span class="lbl"><mat-icon>king_bed</mat-icon> Room type</span><strong>{{ d.tenancy.roomType.replace('_', ' ') }}</strong></li>
+        <li><span class="lbl"><mat-icon>login</mat-icon> Move-in date</span><strong>{{ d.tenancy.moveInDate | date: 'dd MMM yyyy' }}</strong></li>
+        <li>
+          <span class="lbl"><mat-icon>logout</mat-icon> Move-out date</span>
+          <strong>{{ d.tenancy.moveOutDate ? (d.tenancy.moveOutDate | date: 'dd MMM yyyy') : 'Currently staying' }}</strong>
+        </li>
+      </ul>
     </mat-card>
 
-    <mat-card>
-      <mat-card-header><mat-card-title>Household</mat-card-title></mat-card-header>
-      <mat-card-content>
-        <dl class="info">
-          <div><dt>Name</dt><dd>{{ d.name }}</dd></div>
-          <div><dt>Tenant type</dt><dd>{{ d.tenantType }}</dd></div>
-          <div><dt>People living here</dt><dd>{{ d.tenancy.peopleCount }}</dd></div>
-          <div><dt>Contact</dt><dd>{{ d.phone || d.email }}</dd></div>
-        </dl>
-      </mat-card-content>
+    <mat-card class="panel">
+      <div class="head">
+        <div class="head-title">
+          <mat-icon>person</mat-icon>
+          <h2>Household & contact</h2>
+        </div>
+      </div>
+
+      <ul class="rows">
+        <li><span class="lbl"><mat-icon>badge</mat-icon> Name</span><strong>{{ d.name }}</strong></li>
+        <li><span class="lbl"><mat-icon>family_restroom</mat-icon> Tenant type</span><strong>{{ d.tenantType }}</strong></li>
+        <li><span class="lbl"><mat-icon>groups</mat-icon> Occupants</span><strong>{{ d.tenancy.peopleCount }}</strong></li>
+        <li>
+          <span class="lbl"><mat-icon>email</mat-icon> Email</span>
+          <span class="copy-val">
+            <strong>{{ d.email }}</strong>
+            <button mat-icon-button type="button" (click)="copy(d.email, 'Email')" aria-label="Copy email">
+              <mat-icon>content_copy</mat-icon>
+            </button>
+          </span>
+        </li>
+        @if (d.phone) {
+          <li>
+            <span class="lbl"><mat-icon>phone</mat-icon> Phone</span>
+            <span class="copy-val">
+              <strong>{{ d.phone }}</strong>
+              <button mat-icon-button type="button" (click)="copy(d.phone, 'Phone')" aria-label="Copy phone">
+                <mat-icon>content_copy</mat-icon>
+              </button>
+            </span>
+          </li>
+        }
+      </ul>
     </mat-card>
   </div>
 } @else {

@@ -105,3 +105,23 @@ button:active { transform: scale(.98); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+:root {
+  // ---------- layout variables: change these to restyle the whole layout ----------
+  --app-sidebar-width: 264px;
+  --app-sidebar-collapsed-width: 76px;
+  --app-header-height: 64px;
+  --app-radius: 16px;
+  --app-gap: 20px;
+
+  // ---------- softer, rounder Material cards ----------
+  --mat-card-elevated-container-shape: 16px;
+  --mat-card-outlined-container-shape: 16px;
+  --mdc-elevated-card-container-shape: 16px;       // name used by older Material versions
+}
+
+// a calmer page background than before
+body { background: var(--mat-sys-surface-container-low); }
+
+// table headers a little quieter
+.mat-mdc-header-cell { font-weight: 600; color: var(--mat-sys-on-surface-variant); }

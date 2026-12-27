@@ -119,3 +119,25 @@ export interface PaymentReport {
   content: PaymentReportItem[];
   page: number; size: number; totalElements: number; totalPages: number;
 }
+
+export interface Metric { value: number; previous: number; }
+
+export interface Occupancy {
+  totalRooms: number; occupiedRooms: number; vacantRooms: number;
+  occupancyRate: number; previousOccupancyRate: number;
+}
+
+export interface PropertyOccupancy {
+  buildingId: number; name: string; location: string;
+  totalRooms: number; occupiedRooms: number; vacantRooms: number; occupancyRate: number;
+}
+
+export interface DashboardSummary {
+  month: string; previousMonth: string;
+  buildings: Metric; rooms: Metric; currentTenants: Metric;
+  paidAmount: Metric; pendingAmount: Metric; paymentSuccessRate: Metric;
+  occupancy: Occupancy; properties: PropertyOccupancy[];
+}
+
+export type TrendView = 'month' | 'monthly';
+export interface TrendPoint { label: string; paid: number; pending: number; }

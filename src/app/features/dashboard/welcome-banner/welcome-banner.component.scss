@@ -1,0 +1,25 @@
+:host { display: block; }
+
+.banner {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding: 24px 32px; border-radius: var(--app-radius); overflow: hidden;
+  background: linear-gradient(120deg, var(--mat-sys-primary-container), var(--mat-sys-surface-container-high));
+  color: var(--mat-sys-on-primary-container);
+}
+h1 { font: var(--mat-sys-headline-medium); margin-bottom: 4px; }
+p { font: var(--mat-sys-body-large); opacity: .85; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.art {
+  height: 156px;
+  width: auto;
+  flex: none;
+  margin-bottom: -24px;
+  margin-right: -32px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+@media (max-width: 700px) {
+  .banner { padding: 20px; }
+  .art { display: none; }
+}

@@ -1,35 +1,107 @@
-<app-page-header [title]="'Welcome, ' + name()" subtitle="Your room and your rent at a glance" />
+<app-welcome-banner [name]="name()" [subtitle]="subtitle()">
+  <a mat-flat-button [routerLink]="[home, 'payments']"><mat-icon>payments</mat-icon> Go to my payments</a>
+  <a mat-stroked-button [routerLink]="[home, 'room']"><mat-icon>meeting_room</mat-icon> My room</a>
+</app-welcome-banner>
 
 @if (loading()) {
   <div class="center"><mat-spinner diameter="48" /></div>
 } @else if (detail(); as d) {
-  <div class="hero" [style.--img]="'url(/images/room-hero.jpg)'">
-    <h2>Room {{ d.tenancy.roomNumber }} · {{ d.tenancy.buildingName }}</h2>
-    <p>{{ d.tenancy.roomType.replace('_', ' ') }} · {{ d.tenancy.peopleCount }} people</p>
+  <div class="kpis">
+    <app-kpi-card [style.--i]="0"
+      label="Monthly rent" [value]="money(d.tenancy.monthlyRent)"
+      icon="home" sprite="building" tone="blue"
+      [current]="d.tenancy.monthlyRent" [previous]="d.tenancy.monthlyRent" />
+    <app-kpi-card [style.--i]="1"
+      label="People staying" [value]="d.tenancy.peopleCount.toString()"
+      icon="groups" sprite="people" tone="green"
+      [current]="d.tenancy.peopleCount" [previous]="d.tenancy.peopleCount" />
+    <app-kpi-card [style.--i]="2"
+      label="Paid this month" [value]="money(paidThisMonth())"
+      icon="credit_card" image="/images/paid-check.svg" tone="purple"
+      [current]="paidThisMonth()" [previous]="paidThisMonth()" />
+    <app-kpi-card [style.--i]="3"
+      label="Pending in total" [value]="money(pendingTotal())"
+      icon="schedule" sprite="calendar" tone="orange" goodWhen="down"
+      [current]="pendingTotal()" [previous]="pendingTotal()" />
   </div>
 
-  <div class="grid grid-auto mt">
-    <mat-card class="stat" style="--i: 0">
-      <mat-icon>home</mat-icon>
-      <span class="stat-value">{{ d.tenancy.monthlyRent | currency: 'INR' : 'symbol' : '1.0-0' }}</span>
-      <span class="stat-label">Monthly rent</span>
-    </mat-card>
-    <mat-card class="stat" style="--i: 1">
-      <mat-icon>event</mat-icon>
-      <span class="stat-value">{{ nextRent() ? (nextRent()!.dueDate | date: 'dd MMM') : 'None' }}</span>
-      <span class="stat-label">Next rent due</span>
-    </mat-card>
-    <mat-card class="stat" style="--i: 2">
-      <mat-icon>schedule</mat-icon>
-      <span class="stat-value">{{ pendingTotal() | currency: 'INR' : 'symbol' : '1.0-0' }}</span>
-      <span class="stat-label">Pending in total</span>
-    </mat-card>
-  </div>
+  <div class="main-grid">
+    <mat-card class="panel">
+      <div class="head">
+        <div>
+          <h2>Recent payments</h2>
+          <p class="muted">Your latest rent and bill records</p>
+        </div>
+        <a mat-button [routerLink]="[home, 'payments']">View all <mat-icon iconPositionEnd>arrow_forward</mat-icon></a>
+      </div>
 
-  <div class="row mt actions">
-    <a mat-flat-button [routerLink]="[home, 'payments']"><mat-icon>payments</mat-icon> Go to my payments</a>
-    <a mat-stroked-button [routerLink]="[home, 'room']"><mat-icon>meeting_room</mat-icon> My room</a>
+      @if (recentPayments().length === 0) {
+        <app-empty-state title="No payments yet" icon="receipt_long" message="Your payment history will appear here." />
+      } @else {
+        <div class="table-wrap">
+          <table mat-table [dataSource]="recentPayments()" class="full-width">
+            <ng-container matColumnDef="type">
+              <th mat-header-cell *matHeaderCellDef>Type</th>
+              <td mat-cell *matCellDef="let p">{{ p.paymentType.replaceAll('_', ' ') }}</td>
+            </ng-container>
+            <ng-container matColumnDef="month">
+              <th mat-header-cell *matHeaderCellDef>Month</th>
+              <td mat-cell *matCellDef="let p">{{ p.billingMonth || '—' }}</td>
+            </ng-container>
+            <ng-container matColumnDef="amount">
+              <th mat-header-cell *matHeaderCellDef>Amount</th>
+              <td mat-cell *matCellDef="let p">{{ p.amount | currency: 'INR' : 'symbol' : '1.0-2' }}</td>
+            </ng-container>
+            <ng-container matColumnDef="due">
+              <th mat-header-cell *matHeaderCellDef>Due date</th>
+              <td mat-cell *matCellDef="let p">
+                {{ p.dueDate | date: 'dd MMM yyyy' }}
+                @if (isOverdue(p.dueDate, p.status)) { <span class="badge overdue">Overdue</span> }
+              </td>
+            </ng-container>
+            <ng-container matColumnDef="status">
+              <th mat-header-cell *matHeaderCellDef>Status</th>
+              <td mat-cell *matCellDef="let p">
+                <span class="badge" [class.paid]="p.status === 'PAID'" [class.pending]="p.status === 'PENDING'">
+                  {{ p.status }}
+                </span>
+              </td>
+            </ng-container>
+            <tr mat-header-row *matHeaderRowDef="columns"></tr>
+            <tr mat-row *matRowDef="let row; columns: columns"></tr>
+          </table>
+        </div>
+      }
+    </mat-card>
+
+    <mat-card class="panel">
+      <div class="head">
+        <h2>My room summary</h2>
+        <a mat-button [routerLink]="[home, 'room']">View details</a>
+      </div>
+
+      <ul class="rows">
+        <li><span class="lbl">Building</span><strong>{{ d.tenancy.buildingName }}</strong></li>
+        <li><span class="lbl">Room number</span><strong>{{ d.tenancy.roomNumber }}</strong></li>
+        <li><span class="lbl">Room type</span><strong>{{ d.tenancy.roomType.replace('_', ' ') }}</strong></li>
+        <li><span class="lbl">Move-in date</span><strong>{{ d.tenancy.moveInDate | date: 'dd MMM yyyy' }}</strong></li>
+        <li><span class="lbl">Deposit</span><strong>{{ money(d.tenancy.depositAmount) }}</strong></li>
+        <li>
+          <span class="lbl">Next rent due</span>
+          <strong>{{ nextRent() ? (nextRent()!.dueDate | date: 'dd MMM yyyy') : 'All clear' }}</strong>
+        </li>
+        <li>
+          <span class="lbl">Status</span>
+          <span class="badge paid">{{ d.tenancy.status }}</span>
+        </li>
+      </ul>
+    </mat-card>
   </div>
 } @else {
-  <mat-card><mat-card-content><p class="muted">Your account is not linked to a room yet. Please contact the owner or manager.</p></mat-card-content></mat-card>
+  <mat-card class="mt">
+    <mat-card-content>
+      <app-empty-state title="No room linked" icon="meeting_room"
+        message="Your account is not linked to a room yet. Please contact the owner or manager." />
+    </mat-card-content>
+  </mat-card>
 }

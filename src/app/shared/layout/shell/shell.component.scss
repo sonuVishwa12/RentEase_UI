@@ -1,31 +1,21 @@
 :host { display: block; }
-.shell { min-height: 100vh; background: transparent; }
-.drawer { width: 260px; }
-.drawer-head { display: flex; align-items: center; gap: 8px; padding: 20px 16px; font: var(--mat-sys-title-large); color: var(--mat-sys-primary); }
-.drawer a.active { background: var(--mat-sys-secondary-container); }
 
-.topbar {
-  position: sticky; top: 0; z-index: 10; gap: 8px;
-  --mat-toolbar-container-background-color: var(--mat-sys-primary);
-  --mat-toolbar-container-text-color: var(--mat-sys-on-primary);
-  background: var(--mat-sys-primary);
-  color: var(--mat-sys-on-primary);
-}
-.brand {
-  display: flex; align-items: center; gap: 8px; margin-right: 16px;
-  color: inherit; text-decoration: none; font: var(--mat-sys-title-large);
-}
-.nav { display: flex; gap: 4px; }
-.nav a[mat-button], .user-btn { color: var(--mat-sys-on-primary); }
-.nav a.active { background: color-mix(in srgb, var(--mat-sys-on-primary) 20%, transparent); }
-.role-pill {
-  margin-left: 8px; padding: 2px 8px; border-radius: 999px; font-size: 11px;
-  background: color-mix(in srgb, var(--mat-sys-on-primary) 20%, transparent);
-}
-.content { max-width: 1200px; margin: 0 auto; padding: 24px 16px 48px; }
-.footer { text-align: center; padding: 24px; color: var(--mat-sys-on-surface-variant); font: var(--mat-sys-body-small); }
+.shell { height: 100vh; background: var(--mat-sys-surface-container-low); }
 
-@media (max-width: 899px) {
-  .user-name, .role-pill { display: none; }
-  .content { padding: 16px 12px 32px; }
+.sidenav {
+  --mat-sidenav-container-width: var(--app-sidebar-width);
+  --mat-sidenav-container-shape: 0;
+  --mat-sidenav-container-background-color: var(--mat-sys-surface);
+  width: var(--app-sidebar-width);
+  overflow-x: hidden;
+  border-right: 1px solid var(--mat-sys-outline-variant);
+  background: var(--mat-sys-surface);
+  transition: width .25s ease;
 }
+.sidenav.collapsed {
+  --mat-sidenav-container-width: var(--app-sidebar-collapsed-width);
+  width: var(--app-sidebar-collapsed-width);
+}
+
+.content { padding: 24px; max-width: 1440px; margin: 0 auto; }
+@media (max-width: 599px) { .content { padding: 16px 12px 32px; } }

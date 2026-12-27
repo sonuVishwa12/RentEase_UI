@@ -1,0 +1,55 @@
+@let s = summary();
+
+<mat-card class="summary">
+  <div class="head">
+    <h2>{{ title() }}</h2>
+    <a mat-button [routerLink]="[home, 'buildings']">View all</a>
+  </div>
+
+  @if (s.occupancy.totalRooms === 0) {
+    <p class="muted empty">No rooms yet. Add rooms to a building to see occupancy here.</p>
+  } @else {
+    <div class="donut">
+      <app-chart type="doughnut" [data]="donut()" [options]="options" [height]="200" />
+      <div class="center">
+        <strong>{{ s.occupancy.occupancyRate }}%</strong>
+        <span>Occupancy</span>
+      </div>
+    </div>
+
+    <ul class="rows">
+      <li>
+        <span class="name">Total buildings</span>
+        <strong>{{ s.buildings.value }}</strong>
+        <app-trend-badge [value]="s.buildings.value" [previous]="s.buildings.previous" />
+      </li>
+      <li>
+        <span class="name"><i class="dot occupied"></i>Occupied rooms</span>
+        <strong>{{ s.occupancy.occupiedRooms }}</strong>
+        <app-trend-badge [value]="s.currentTenants.value" [previous]="s.currentTenants.previous" />
+      </li>
+      <li>
+        <span class="name"><i class="dot vacant"></i>Vacant rooms</span>
+        <strong>{{ s.occupancy.vacantRooms }}</strong>
+        <app-trend-badge [value]="s.occupancy.vacantRooms" [previous]="previousVacant()" goodWhen="down" />
+      </li>
+      <li>
+        <span class="name">Occupancy rate</span>
+        <strong>{{ s.occupancy.occupancyRate }}%</strong>
+        <app-trend-badge [value]="s.occupancy.occupancyRate" [previous]="s.occupancy.previousOccupancyRate" unit="points" />
+      </li>
+    </ul>
+
+    <h3>By building</h3>
+    @for (p of topProperties(); track p.buildingId) {
+      <div class="prop">
+        <div class="line">
+          <span>{{ p.name }}</span>
+          <small>{{ p.occupiedRooms }} / {{ p.totalRooms }} rooms · {{ p.occupancyRate }}%</small>
+        </div>
+        <mat-progress-bar mode="determinate" [value]="p.occupancyRate" />
+      </div>
+    }
+    @if (more() > 0) { <p class="muted">+{{ more() }} more</p> }
+  }
+</mat-card>

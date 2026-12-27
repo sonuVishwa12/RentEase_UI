@@ -1,0 +1,4 @@
+:host { display: block; }
+.head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+h2 { font: var(--mat-sys-title-large); }
+.empty { padding: 48px 0; text-align: center; }
