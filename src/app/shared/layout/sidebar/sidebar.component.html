@@ -1,1 +1,28 @@
-<p>sidebar works!</p>
+<div class="brand">
+  <img src="/logo.svg" alt="" width="36" height="36" />
+  @if (!collapsed()) { <span class="brand-name">RentEase</span> }
+</div>
+
+@if (!collapsed()) { <p class="caption">Main menu</p> }
+
+<nav class="nav" aria-label="Main">
+  @for (item of items(); track item.path) {
+    <a class="nav-item"
+       [routerLink]="[base(), item.path]"
+       routerLinkActive="active"
+       [matTooltip]="collapsed() ? item.label : ''"
+       matTooltipPosition="right"
+       (click)="layout.closeMobile()">
+      <mat-icon>{{ item.icon }}</mat-icon>
+      @if (!collapsed()) { <span>{{ item.label }}</span> }
+    </a>
+  }
+</nav>
+
+@if (!layout.isMobile()) {
+  <button mat-button class="collapse" type="button" (click)="layout.toggle()"
+          [attr.aria-label]="collapsed() ? 'Expand menu' : 'Collapse menu'">
+    <mat-icon>{{ collapsed() ? 'chevron_right' : 'chevron_left' }}</mat-icon>
+    @if (!collapsed()) { <span>Collapse</span> }
+  </button>
+}
