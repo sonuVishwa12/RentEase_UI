@@ -1,1 +1,3 @@
-<p>trend-badge works!</p>
+<span class="badge" [class]="tone()" [attr.aria-label]="direction() + ' ' + text()">
+  <mat-icon>{{ icon() }}</mat-icon>{{ text() }}
+</span>

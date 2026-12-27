@@ -1,1 +1,18 @@
-<p>payment-trend works!</p>
+<div class="head">
+  <div>
+    <h2>Payment trend</h2>
+    <p class="muted">{{ subtitle() }}</p>
+  </div>
+  <mat-button-toggle-group [value]="view()" (change)="onView($event.value)" aria-label="Trend period">
+    <mat-button-toggle value="month">This month</mat-button-toggle>
+    <mat-button-toggle value="monthly">Month wise</mat-button-toggle>
+  </mat-button-toggle-group>
+</div>
+
+@if (loading()) {
+  <div class="center"><mat-spinner diameter="36" /></div>
+} @else if (!hasData()) {
+  <p class="muted empty">No payments recorded for this period yet.</p>
+} @else {
+  <app-chart type="line" [data]="chartData()" [options]="options" [height]="280" />
+}

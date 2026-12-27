@@ -1,22 +1,4 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { smokeTest } from '../../../../testing/smoke-test';
 import { WelcomeBannerComponent } from './welcome-banner.component';
 
-describe('WelcomeBannerComponent', () => {
-  let component: WelcomeBannerComponent;
-  let fixture: ComponentFixture<WelcomeBannerComponent>;
-
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [WelcomeBannerComponent],
-    }).compileComponents();
-
-    fixture = TestBed.createComponent(WelcomeBannerComponent);
-    component = fixture.componentInstance;
-    await fixture.whenStable();
-  });
-
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
-});
+smokeTest('WelcomeBannerComponent', WelcomeBannerComponent);

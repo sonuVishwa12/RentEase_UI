@@ -1,1 +1,15 @@
-<p>overview-stats works!</p>
+<div class="head">
+  <h2>Overview statistics</h2>
+  <p class="muted">Compared with last month</p>
+</div>
+
+<div class="tiles">
+  @for (t of tiles(); track t.label; let i = $index) {
+    <div class="tile" [style.--i]="i">
+      <div class="icon"><mat-icon>{{ t.icon }}</mat-icon></div>
+      <div class="num">{{ t.value }}</div>
+      <div class="lbl">{{ t.label }}</div>
+      <app-trend-badge [value]="t.current" [previous]="t.previous" [unit]="t.unit" />
+    </div>
+  }
+</div>

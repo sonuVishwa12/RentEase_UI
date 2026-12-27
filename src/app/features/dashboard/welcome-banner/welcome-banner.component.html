@@ -1,1 +1,8 @@
-<p>welcome-banner works!</p>
+<section class="banner">
+  <div class="text">
+    <h1>Hello, {{ name() }} <span class="wave" aria-hidden="true">👋</span></h1>
+    @if (subtitle()) { <p>{{ subtitle() }}</p> }
+    <div class="actions"><ng-content /></div>
+  </div>
+  <img class="art" [src]="image()" alt="" />
+</section>

@@ -1,1 +1,17 @@
-<p>kpi-card works!</p>
+<mat-card class="kpi">
+  <div class="top">
+    <div class="tile" [class]="tone()">
+      @if (image()) {
+        <img [src]="image()" alt="" />
+      } @else {
+        <mat-icon>{{ icon() }}</mat-icon>
+      }
+    </div>
+    <div class="trend">
+      <app-trend-badge [value]="current()" [previous]="previous()" [goodWhen]="goodWhen()" />
+      <small>{{ hint() }}</small>
+    </div>
+  </div>
+  <div class="value">{{ value() }}</div>
+  <div class="label">{{ label() }}</div>
+</mat-card>

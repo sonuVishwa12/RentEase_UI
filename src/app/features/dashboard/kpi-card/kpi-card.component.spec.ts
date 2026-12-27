@@ -1,22 +1,4 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { smokeTest } from '../../../../testing/smoke-test';
 import { KpiCardComponent } from './kpi-card.component';
 
-describe('KpiCardComponent', () => {
-  let component: KpiCardComponent;
-  let fixture: ComponentFixture<KpiCardComponent>;
-
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [KpiCardComponent],
-    }).compileComponents();
-
-    fixture = TestBed.createComponent(KpiCardComponent);
-    component = fixture.componentInstance;
-    await fixture.whenStable();
-  });
-
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
-});
+smokeTest('KpiCardComponent', KpiCardComponent);

@@ -1,0 +1,17 @@
+:host { display: block; }
+.kpi { padding: 20px; height: 100%; transition: transform .2s ease, box-shadow .2s ease; }
+.kpi:hover { transform: translateY(-3px); box-shadow: var(--mat-sys-level2); }
+
+.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.tile { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: var(--tile-bg); color: var(--tile-fg); }
+.tile img { width: 28px; height: 28px; object-fit: contain; }
+.trend { display: grid; justify-items: end; gap: 2px; }
+.trend small { color: var(--mat-sys-on-surface-variant); }
+
+.value { margin-top: 16px; font: var(--mat-sys-headline-large); color: var(--mat-sys-on-surface); }
+.label { color: var(--mat-sys-on-surface-variant); font: var(--mat-sys-label-large); }
+
+.blue   { --tile-bg: light-dark(#e3efff, #1b3a64); --tile-fg: light-dark(#1d5fd0, #9ec5ff); }
+.green  { --tile-bg: light-dark(#e1f6e8, #17402a); --tile-fg: light-dark(#15803d, #86efac); }
+.orange { --tile-bg: light-dark(#fff1d6, #4a3410); --tile-fg: light-dark(#b45309, #fcd34d); }
+.purple { --tile-bg: light-dark(#efe5ff, #3a2763); --tile-fg: light-dark(#7c3aed, #c4b5fd); }
