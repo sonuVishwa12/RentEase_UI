@@ -13,6 +13,7 @@ import { NAV_ITEMS } from '../nav-items';
   imports: [RouterLink, RouterLinkActive, MatButtonModule, MatIconModule, MatTooltipModule],
   templateUrl: './sidebar.component.html',
   styleUrl: './sidebar.component.scss',
+  host: { '[class.collapsed]': 'collapsed()' },
 })
 export class SidebarComponent {
   private auth = inject(AuthService);

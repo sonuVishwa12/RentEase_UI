@@ -4,10 +4,13 @@ import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { routes } from './app.routes';
 import { authInterceptor } from './core/interceptors/auth.interceptor';
 import { errorInterceptor } from './core/interceptors/error.interceptor';
+import { SearchProvider } from './core/search/search-provider';
+import { SimpleSearchProvider } from './core/search/simple-search.provider';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideRouter(routes, withComponentInputBinding()),
     provideHttpClient(withInterceptors([authInterceptor, errorInterceptor])),
+    { provide: SearchProvider, useClass: SimpleSearchProvider },
   ],
 };
