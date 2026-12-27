@@ -1,22 +1,4 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { smokeTest } from '../../../../testing/smoke-test';
 import { GlobalSearchComponent } from './global-search.component';
 
-describe('GlobalSearchComponent', () => {
-  let component: GlobalSearchComponent;
-  let fixture: ComponentFixture<GlobalSearchComponent>;
-
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [GlobalSearchComponent],
-    }).compileComponents();
-
-    fixture = TestBed.createComponent(GlobalSearchComponent);
-    component = fixture.componentInstance;
-    await fixture.whenStable();
-  });
-
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
-});
+smokeTest('GlobalSearchComponent', GlobalSearchComponent);

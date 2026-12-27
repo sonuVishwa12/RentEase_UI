@@ -8,11 +8,12 @@ import { MatDividerModule } from '@angular/material/divider';
 import { AuthService } from '../../../core/services/auth.service';
 import { LayoutService } from '../../../core/services/layout.service';
 import { ThemeService } from '../../../core/services/theme.service';
+import { GlobalSearchComponent } from '../../components/global-search/global-search.component';
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [RouterLink, MatToolbarModule, MatButtonModule, MatIconModule, MatMenuModule, MatDividerModule],
+  imports: [RouterLink, MatToolbarModule, MatButtonModule, MatIconModule, MatMenuModule, MatDividerModule, GlobalSearchComponent],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
 })
@@ -24,6 +25,7 @@ export class HeaderComponent {
   user = this.auth.user;
   base = computed(() => this.auth.homePath());
   initial = computed(() => (this.user()?.name ?? '?').charAt(0).toUpperCase());
+  showSearch = computed(() => this.user()?.role !== 'TENANT');
 
   logout() { this.auth.logout(); }
 }

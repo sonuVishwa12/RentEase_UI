@@ -1,1 +1,39 @@
-<p>global-search works!</p>
+<div class="search">
+  <mat-icon class="lead" aria-hidden="true">search</mat-icon>
+  <input
+    type="search"
+    placeholder="Search tenants or buildings…"
+    aria-label="Search tenants or buildings"
+    [formControl]="control"
+    [matAutocomplete]="auto" />
+  @if (loading()) { <mat-spinner diameter="18" /> }
+</div>
+
+<mat-autocomplete #auto="matAutocomplete" class="search-panel" [displayWith]="blank" [panelWidth]="420"
+                  (optionSelected)="open($event.option.value)">
+  @if (buildings().length) {
+    <mat-optgroup label="Buildings">
+      @for (r of buildings(); track r.id) {
+        <mat-option [value]="r">
+          <div class="hit">
+            <mat-icon>apartment</mat-icon>
+            <span class="text"><strong>{{ r.title }}</strong><small>{{ r.subtitle }}</small></span>
+          </div>
+        </mat-option>
+      }
+    </mat-optgroup>
+  }
+  @if (tenants().length) {
+    <mat-optgroup label="Tenants">
+      @for (r of tenants(); track r.id) {
+        <mat-option [value]="r">
+          <div class="hit">
+            <mat-icon>person</mat-icon>
+            <span class="text"><strong>{{ r.title }}</strong><small>{{ r.subtitle }}</small></span>
+          </div>
+        </mat-option>
+      }
+    </mat-optgroup>
+  }
+  @if (empty()) { <mat-option disabled>No matches</mat-option> }
+</mat-autocomplete>

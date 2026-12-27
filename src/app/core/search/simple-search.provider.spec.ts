@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { firstValueFrom, of } from 'rxjs';
-import { TEST_PROVIDERS } from '../../../testing/test-providers';
+import { TEST_PROVIDERS } from '../../../testing/smoke-test';
 import { BuildingService } from '../services/building.service';
 import { TenantService } from '../services/tenant.service';
 import { SimpleSearchProvider } from './simple-search.provider';
