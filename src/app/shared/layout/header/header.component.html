@@ -1,1 +1,27 @@
-<p>header works!</p>
+<mat-toolbar class="header">
+  <button mat-icon-button type="button" (click)="layout.toggle()" aria-label="Toggle menu">
+    <mat-icon>menu</mat-icon>
+  </button>
+
+  <!-- the search box is added in task UX10 -->
+
+  <span class="spacer"></span>
+
+  <button mat-icon-button type="button" (click)="theme.toggle()" aria-label="Toggle dark mode">
+    <mat-icon>{{ theme.mode() === 'dark' ? 'light_mode' : 'dark_mode' }}</mat-icon>
+  </button>
+
+  <button class="user-btn" type="button" [matMenuTriggerFor]="userMenu">
+    <span class="avatar">{{ initial() }}</span>
+    <span class="who">
+      <strong>{{ user()?.name }}</strong>
+      <small>{{ user()?.role }}</small>
+    </span>
+    <mat-icon>arrow_drop_down</mat-icon>
+  </button>
+  <mat-menu #userMenu="matMenu">
+    <a mat-menu-item [routerLink]="[base(), 'profile']"><mat-icon>person</mat-icon><span>My profile</span></a>
+    <mat-divider />
+    <button mat-menu-item (click)="logout()"><mat-icon>logout</mat-icon><span>Logout</span></button>
+  </mat-menu>
+</mat-toolbar>
