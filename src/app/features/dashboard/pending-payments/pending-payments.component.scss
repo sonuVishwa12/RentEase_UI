@@ -1,0 +1,8 @@
+:host { display: block; }
+.pending { padding: 20px; }
+.head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
+h2 { font: var(--mat-sys-title-large); }
+.overdue {
+  margin-left: 8px; padding: 2px 8px; border-radius: 999px; font: var(--mat-sys-label-small); font-weight: 600;
+  background: light-dark(#fee2e2, #5b1a1a); color: light-dark(#b91c1c, #fca5a5);
+}

@@ -1,17 +1,24 @@
-<mat-card class="kpi">
-  <div class="top">
+<mat-card class="kpi" [class]="tone()">
+  <div class="left">
     <div class="tile" [class]="tone()">
-      @if (image()) {
-        <img [src]="image()" alt="" />
-      } @else {
-        <mat-icon>{{ icon() }}</mat-icon>
-      }
+      <mat-icon>{{ icon() }}</mat-icon>
     </div>
-    <div class="trend">
-      <app-trend-badge [value]="current()" [previous]="previous()" [goodWhen]="goodWhen()" />
-      <small>{{ hint() }}</small>
+    <div class="info">
+      <div class="value">{{ value() }}</div>
+      <div class="label">{{ label() }}</div>
+      <div class="trend">
+        <app-trend-badge [value]="current()" [previous]="previous()" [goodWhen]="goodWhen()" />
+      </div>
     </div>
   </div>
-  <div class="value">{{ value() }}</div>
-  <div class="label">{{ label() }}</div>
+
+  @if (sprite()) {
+    <span class="art sprite" [class]="'sprite-' + sprite()" role="img" [attr.aria-label]="label()"></span>
+  } @else if (image()) {
+    <img class="art" [src]="image()" alt="" />
+  } @else {
+    <span class="art-circle" aria-hidden="true">
+      <mat-icon>check</mat-icon>
+    </span>
+  }
 </mat-card>

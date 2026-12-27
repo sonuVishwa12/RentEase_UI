@@ -15,6 +15,7 @@ export class KpiCardComponent {
   value = input.required<string>();
   icon = input('apartment');
   image = input('');
+  sprite = input<'building' | 'calendar' | 'people' | 'buildings' | ''>('');
   tone = input<'blue' | 'green' | 'orange' | 'purple'>('blue');
   current = input.required<number>();
   previous = input.required<number>();

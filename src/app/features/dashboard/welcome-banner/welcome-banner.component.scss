@@ -9,7 +9,18 @@
 h1 { font: var(--mat-sys-headline-medium); margin-bottom: 4px; }
 p { font: var(--mat-sys-body-large); opacity: .85; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
-.art { height: 150px; width: auto; flex: none; }
+.art {
+  width: 280px;
+  height: 150px;
+  flex: none;
+  margin-bottom: -24px;
+  margin-right: -12px;
+  background-image: url('/images/Modern Real Estate Dashboard Icon Set.png');
+  background-repeat: no-repeat;
+  background-size: 200% 200%;
+  background-position: 100% 100%;
+  mix-blend-mode: multiply;
+}
 
 @media (max-width: 700px) {
   .banner { padding: 20px; }
