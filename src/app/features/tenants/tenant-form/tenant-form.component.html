@@ -1,0 +1,90 @@
+<app-page-header title="Add tenant" subtitle="Creates the tenant's login and their tenancy in one step">
+  <a mat-stroked-button [routerLink]="[home, 'tenants']">Back to tenants</a>
+</app-page-header>
+
+<form [formGroup]="form" (ngSubmit)="save()" novalidate>
+  <mat-card>
+    <mat-card-header><mat-card-title>Room</mat-card-title></mat-card-header>
+    <mat-card-content class="form-grid">
+      <mat-form-field appearance="outline">
+        <mat-label>Building</mat-label>
+        <mat-select (selectionChange)="onBuilding($event.value)">
+          @for (b of buildings(); track b.id) { <mat-option [value]="b.id">{{ b.name }}</mat-option> }
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Available room</mat-label>
+        <mat-select formControlName="roomId">
+          @for (r of rooms(); track r.id) {
+            <mat-option [value]="r.id">{{ r.roomNumber }} ({{ r.roomType.replace('_', ' ') }})</mat-option>
+          }
+        </mat-select>
+        @if (buildingChosen() && rooms().length === 0) { <mat-hint>This building has no available rooms</mat-hint> }
+        <mat-error>Choose an available room</mat-error>
+      </mat-form-field>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="mt">
+    <mat-card-header><mat-card-title>Tenant</mat-card-title></mat-card-header>
+    <mat-card-content class="form-grid">
+      <mat-form-field appearance="outline">
+        <mat-label>Full name</mat-label>
+        <input matInput formControlName="name" />
+        <mat-error>Name is required</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Email</mat-label>
+        <input matInput type="email" formControlName="email" />
+        <mat-error>Enter a valid email</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Phone (optional)</mat-label>
+        <input matInput formControlName="phone" maxlength="10" />
+        <mat-error>Enter 10 digits</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Temporary password</mat-label>
+        <input matInput type="password" formControlName="password" autocomplete="new-password" />
+        <mat-error>8+ characters, a letter and a digit</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Tenant type</mat-label>
+        <mat-select formControlName="tenantType">
+          <mat-option value="FAMILY">Family</mat-option>
+          <mat-option value="BACHELOR">Bachelor</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Number of people</mat-label>
+        <input matInput type="number" min="1" formControlName="peopleCount" />
+        <mat-error>At least 1</mat-error>
+      </mat-form-field>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="mt">
+    <mat-card-header><mat-card-title>Rent</mat-card-title></mat-card-header>
+    <mat-card-content class="form-grid">
+      <mat-form-field appearance="outline">
+        <mat-label>Monthly rent (₹)</mat-label>
+        <input matInput type="number" min="0" formControlName="monthlyRent" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Deposit (₹)</mat-label>
+        <input matInput type="number" min="0" formControlName="depositAmount" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Move-in date</mat-label>
+        <input matInput type="date" formControlName="moveInDate" />
+      </mat-form-field>
+    </mat-card-content>
+  </mat-card>
+
+  <div class="actions mt">
+    <a mat-button [routerLink]="[home, 'tenants']">Cancel</a>
+    <button mat-flat-button type="submit" [disabled]="saving()">
+      @if (saving()) { <mat-spinner diameter="20" /> } @else { Add tenant }
+    </button>
+  </div>
+</form>

@@ -1,1 +1,127 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;
+
+html {
+  color-scheme: light dark;
+  @include mat.theme((
+    color: (
+      primary: mat.$azure-palette,
+      tertiary: mat.$blue-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+}
+
+body {
+  margin: 0;
+  font: var(--mat-sys-body-large);
+  color: var(--mat-sys-on-surface);
+  background: var(--mat-sys-surface-container);
+}
+
+h1, h2, h3, p { margin: 0; }
+a { color: var(--mat-sys-primary); }
+
+// ---------- layout helpers ----------
+.grid { display: grid; gap: 16px; }
+.grid-auto { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }   // cards: as many per row as fit
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.spacer { flex: 1 1 auto; }
+.full-width { width: 100%; }
+.mt { margin-top: 16px; }
+.right { text-align: right; }
+.muted { color: var(--mat-sys-on-surface-variant); }
+.center { display: grid; place-items: center; padding: 48px 0; }
+.table-wrap { overflow-x: auto; }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 16px; }
+
+// ---------- danger buttons (the Material 3 theme has no "warn" colour on buttons) ----------
+.btn-danger {
+  --mat-button-filled-container-color: var(--mat-sys-error);
+  --mat-button-filled-label-text-color: var(--mat-sys-on-error);
+  --mat-filled-button-container-color: var(--mat-sys-error);          // names used by older Material versions
+  --mat-filled-button-label-text-color: var(--mat-sys-on-error);
+}
+.btn-danger-text {
+  --mat-button-text-label-text-color: var(--mat-sys-error);
+  --mat-text-button-label-text-color: var(--mat-sys-error);
+}
+
+// ---------- snack bar colours (used by NotifyService) ----------
+.snack-success {
+  --mat-snack-bar-container-color: #15803d;
+  --mat-snack-bar-supporting-text-color: #fff;
+  --mat-snack-bar-button-color: #fff;
+  --mdc-snackbar-container-color: #15803d;
+  --mdc-snackbar-supporting-text-color: #fff;
+}
+.snack-error {
+  --mat-snack-bar-container-color: #b91c1c;
+  --mat-snack-bar-supporting-text-color: #fff;
+  --mat-snack-bar-button-color: #fff;
+  --mdc-snackbar-container-color: #b91c1c;
+  --mdc-snackbar-supporting-text-color: #fff;
+}
+
+.stat { display: grid; gap: 4px; padding: 16px; }
+.stat-value { font: var(--mat-sys-headline-medium); color: var(--mat-sys-primary); }
+.stat-label { font: var(--mat-sys-label-medium); color: var(--mat-sys-on-surface-variant); text-transform: uppercase; letter-spacing: .04em; }
+
+@media (max-width: 700px) {
+  .stack-table { display: block; }
+  .stack-table .mat-mdc-header-row { display: none; }
+  .stack-table .mat-mdc-row {
+    display: block; height: auto; margin-bottom: 12px; padding: 8px 0;
+    border: 1px solid var(--mat-sys-outline-variant); border-radius: 12px;
+  }
+  .stack-table .mat-mdc-cell {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    min-height: 0; padding: 6px 16px; border: 0; text-align: right;
+  }
+  .stack-table .mat-mdc-cell::before {
+    content: attr(data-label); font-weight: 500; text-align: left; color: var(--mat-sys-on-surface-variant);
+  }
+}
+
+@keyframes fade-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+// every page that the router opens fades up
+main.content > * { animation: fade-up .35s ease both; }
+
+// cards and tiles appear one after another (each gets --i from the template)
+.grid > * { animation: fade-up .4s ease both; animation-delay: calc(var(--i, 0) * 60ms); }
+
+// cards lift when you point at them
+.grid-auto > mat-card { transition: transform .2s ease, box-shadow .2s ease; }
+.grid-auto > mat-card:hover { transform: translateY(-4px); box-shadow: var(--mat-sys-level3); }
+
+// small touches
+.nav a { transition: background .2s ease; }
+button:active { transform: scale(.98); }
+.hero h1, .hero p { animation: fade-up .7s ease both; }
+
+// people who turn animations off in their system settings get none
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+:root {
+  // ---------- layout variables: change these to restyle the whole layout ----------
+  --app-sidebar-width: 264px;
+  --app-sidebar-collapsed-width: 76px;
+  --app-header-height: 64px;
+  --app-radius: 16px;
+  --app-gap: 20px;
+
+  // ---------- softer, rounder Material cards ----------
+  --mat-card-elevated-container-shape: 16px;
+  --mat-card-outlined-container-shape: 16px;
+  --mdc-elevated-card-container-shape: 16px;       // name used by older Material versions
+}
+
+// a calmer page background than before
+body { background: var(--mat-sys-surface-container-low); }
+
+// table headers a little quieter
+.mat-mdc-header-cell { font-weight: 600; color: var(--mat-sys-on-surface-variant); }

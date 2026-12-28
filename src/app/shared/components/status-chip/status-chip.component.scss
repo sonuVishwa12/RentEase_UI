@@ -1,0 +1,13 @@
+:host { display: inline-block; }
+
+mat-chip {
+  --mat-chip-elevated-container-color: var(--bg);
+  --mat-chip-label-text-color: var(--fg);
+  --mdc-chip-elevated-container-color: var(--bg);      // names used by older Material versions
+  --mdc-chip-label-text-color: var(--fg);
+  min-height: 24px;
+  font-weight: 600;
+}
+.success { --fg: light-dark(#15803d, #86efac); --bg: light-dark(#dcfce7, #14532d); }
+.warning { --fg: light-dark(#b45309, #fcd34d); --bg: light-dark(#fef3c7, #5b3a06); }
+.muted   { --fg: var(--mat-sys-on-surface-variant); --bg: var(--mat-sys-surface-container-highest); }

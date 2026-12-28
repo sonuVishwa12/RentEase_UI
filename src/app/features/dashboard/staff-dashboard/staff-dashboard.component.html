@@ -1,0 +1,39 @@
+<app-welcome-banner [name]="name()" [subtitle]="subtitle">
+  @if (isOwner) {
+    <a mat-flat-button [routerLink]="[home, 'buildings']"><mat-icon>add_business</mat-icon> Add building</a>
+  }
+  <a mat-flat-button [routerLink]="[home, 'tenants', 'new']"><mat-icon>person_add</mat-icon> Add tenant</a>
+  @if (!isOwner) {
+    <a mat-stroked-button [routerLink]="[home, 'payments']"><mat-icon>payments</mat-icon> Record a payment</a>
+  }
+</app-welcome-banner>
+
+@if (loading()) {
+  <div class="center"><mat-spinner diameter="48" /></div>
+} @else if (summary(); as s) {
+  <div class="kpis">
+    <app-kpi-card [style.--i]="0"
+      [label]="isOwner ? 'Total buildings' : 'Assigned buildings'" [value]="s.buildings.value.toString()"
+      icon="apartment" sprite="building" tone="blue" [current]="s.buildings.value" [previous]="s.buildings.previous" />
+    <app-kpi-card [style.--i]="1"
+      label="Current tenants" [value]="s.currentTenants.value.toString()"
+      icon="groups" sprite="people" tone="green" [current]="s.currentTenants.value" [previous]="s.currentTenants.previous" />
+    <app-kpi-card [style.--i]="2"
+      label="Paid this month" [value]="money(s.paidAmount.value)"
+      icon="credit_card" image="/images/paid-check.svg" tone="purple" [current]="s.paidAmount.value" [previous]="s.paidAmount.previous" />
+    <app-kpi-card [style.--i]="3"
+      label="Pending this month" [value]="money(s.pendingAmount.value)"
+      icon="schedule" sprite="calendar" tone="orange" goodWhen="down" [current]="s.pendingAmount.value" [previous]="s.pendingAmount.previous" />
+  </div>
+
+  <div class="main-grid">
+    <mat-card class="panel">
+      <app-overview-stats [summary]="s" />
+      <mat-divider />
+      <app-payment-trend />
+    </mat-card>
+    <app-property-summary [summary]="s" [title]="isOwner ? 'Property summary' : 'Your properties'" />
+  </div>
+
+  <app-pending-payments [items]="pending()?.content ?? []" [total]="pending()?.totalElements ?? 0" />
+}

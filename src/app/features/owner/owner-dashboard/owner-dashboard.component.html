@@ -1,0 +1,33 @@
+<div class="dashboard">
+  <header class="dashboard-header">
+    <h2>Owner Dashboard</h2>
+    <button (click)="auth.logout()">Logout</button>
+  </header>
+
+  <section class="section">
+    <h3>Create Building</h3>
+    <form (ngSubmit)="createBuilding()" class="inline-form">
+      <input [(ngModel)]="newName" name="newName" placeholder="Building Name" required />
+      <input [(ngModel)]="newLocation" name="newLocation" placeholder="Location" required />
+      <button type="submit">Add</button>
+    </form>
+  </section>
+
+  <section class="section">
+    <h3>My Buildings ({{ buildings.length }})</h3>
+    <ul>
+      @for (b of buildings; track b.id) {
+        <li>#{{ b.id }} — <strong>{{ b.name }}</strong> ({{ b.location }})</li>
+      }
+    </ul>
+  </section>
+
+  <section class="section">
+    <h3>Active Tenants ({{ tenants.length }})</h3>
+    <ul>
+      @for (t of tenants; track t.id) {
+        <li>{{ t.name }} ({{ t.email }}) — {{ t.buildingName }} / Room {{ t.roomNumber }}</li>
+      }
+    </ul>
+  </section>
+</div>

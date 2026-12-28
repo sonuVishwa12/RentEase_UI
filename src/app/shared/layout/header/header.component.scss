@@ -1,0 +1,24 @@
+.header {
+  position: sticky; top: 0; z-index: 5; gap: 8px;
+  height: var(--app-header-height);
+  --mat-toolbar-container-background-color: var(--mat-sys-surface);
+  --mat-toolbar-container-text-color: var(--mat-sys-on-surface);
+  background: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
+  padding: 0 16px;
+}
+
+.user-btn {
+  display: flex; align-items: center; gap: 10px; padding: 4px 8px 4px 4px;
+  background: none; border: 0; border-radius: 999px; cursor: pointer; color: inherit; font: inherit;
+}
+.user-btn:hover { background: var(--mat-sys-surface-container-high); }
+.avatar {
+  width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--mat-sys-primary); color: var(--mat-sys-on-primary); font-weight: 600;
+}
+.who { display: grid; text-align: left; line-height: 1.2; }
+.who small { color: var(--mat-sys-on-surface-variant); }
+
+@media (max-width: 599px) { .who { display: none; } }

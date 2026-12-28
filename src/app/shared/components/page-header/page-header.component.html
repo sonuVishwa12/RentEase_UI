@@ -1,0 +1,7 @@
+<div class="page-head">
+  <div>
+    <h1>{{ title() }}</h1>
+    @if (subtitle()) { <p class="muted">{{ subtitle() }}</p> }
+  </div>
+  <div class="actions"><ng-content /></div>
+</div>

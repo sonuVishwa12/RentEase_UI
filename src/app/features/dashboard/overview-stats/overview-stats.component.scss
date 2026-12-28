@@ -1,0 +1,12 @@
+:host { display: block; }
+.head { margin-bottom: 16px; }
+h2 { font: var(--mat-sys-title-large); }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.tile {
+  display: grid; gap: 4px; justify-items: start; padding: 16px; border-radius: 14px;
+  background: var(--mat-sys-surface-container-low); border: 1px solid var(--mat-sys-outline-variant);
+}
+.icon { color: var(--mat-sys-primary); }
+.num { font: var(--mat-sys-headline-small); }
+.lbl { color: var(--mat-sys-on-surface-variant); font: var(--mat-sys-label-medium); }

@@ -1,0 +1,17 @@
+<mat-sidenav-container class="shell" autosize>
+  <mat-sidenav
+    class="sidenav"
+    [class.collapsed]="collapsed()"
+    [mode]="layout.isMobile() ? 'over' : 'side'"
+    [opened]="layout.isMobile() ? layout.mobileOpen() : true"
+    (closedStart)="layout.closeMobile()">
+    <app-sidebar />
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <app-header />
+    <main class="content">
+      <router-outlet />
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

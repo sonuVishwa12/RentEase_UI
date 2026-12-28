@@ -1,0 +1,19 @@
+:host { display: block; flex: 0 1 460px; min-width: 0; }
+
+.search {
+  display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px;
+  border-radius: 999px; background: var(--mat-sys-surface-container);
+  border: 1px solid transparent; transition: border-color .2s, background .2s;
+}
+.search:focus-within { border-color: var(--mat-sys-primary); background: var(--mat-sys-surface); }
+.lead { color: var(--mat-sys-on-surface-variant); }
+
+input {
+  flex: 1; min-width: 0; border: 0; outline: 0; background: transparent;
+  color: var(--mat-sys-on-surface); font: var(--mat-sys-body-large);
+}
+input::placeholder { color: var(--mat-sys-on-surface-variant); }
+
+.hit { display: flex; align-items: center; gap: 12px; }
+.text { display: grid; line-height: 1.25; }
+.text small { color: var(--mat-sys-on-surface-variant); }

@@ -1,0 +1,19 @@
+:host { display: block; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+.kpis {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: var(--app-gap);
+  margin: var(--app-gap) 0;
+}
+.kpis > * { animation: rise .4s ease both; animation-delay: calc(var(--i, 0) * 70ms); }
+
+.main-grid {
+  display: grid; grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr); gap: var(--app-gap);
+  margin-bottom: var(--app-gap);
+}
+.panel { padding: 0; }
+.panel app-overview-stats, .panel app-payment-trend { display: block; padding: 20px; }
+
+@media (max-width: 1100px) { .main-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .kpis > * { animation: none; } }

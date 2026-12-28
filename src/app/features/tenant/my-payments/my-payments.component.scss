@@ -1,0 +1,82 @@
+:host { display: block; }
+
+.pending-pill {
+  padding: 10px 18px;
+  border-radius: 14px;
+  display: grid;
+  text-align: right;
+  background: light-dark(#fff7ed, #2c2014);
+  border: 1px solid light-dark(#ffedd5, #4d351d);
+}
+.pending-pill strong { font: var(--mat-sys-title-large); color: light-dark(#ea580c, #fdba74); }
+
+.filter-card {
+  padding: 14px 20px;
+  border: 1px solid var(--mat-sys-outline-variant);
+  background: var(--mat-sys-surface);
+}
+.filter-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.filter-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: var(--mat-sys-title-small);
+  color: var(--mat-sys-on-surface-variant);
+}
+.filter-head mat-icon { font-size: 20px; width: 20px; height: 20px; color: var(--mat-sys-primary); }
+
+.groups { display: grid; gap: var(--app-gap); margin-top: var(--app-gap); }
+
+.group-card {
+  padding: 20px;
+  border: 1px solid var(--mat-sys-outline-variant);
+}
+.group-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.group-title { display: flex; align-items: center; gap: 12px; }
+.group-title h2 { font: var(--mat-sys-title-large); margin: 0; }
+.group-title small { color: var(--mat-sys-on-surface-variant); }
+
+.icon-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--tile-bg);
+  color: var(--tile-fg);
+}
+
+.blue   { --tile-bg: light-dark(#dbeafe, #1b3a64); --tile-fg: light-dark(#1d5fd0, #9ec5ff); }
+.orange { --tile-bg: light-dark(#ffedd5, #4a3410); --tile-fg: light-dark(#ea580c, #fdba74); }
+.cyan   { --tile-bg: light-dark(#cffafe, #164e63); --tile-fg: light-dark(#0891b2, #67e8f9); }
+.purple { --tile-bg: light-dark(#ede9fe, #3a2763); --tile-fg: light-dark(#6d28d9, #c4b5fd); }
+
+.due-pill, .clear-pill, .overdue {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font: var(--mat-sys-label-medium);
+  font-weight: 600;
+}
+.due-pill { background: light-dark(#fef3c7, #4a3410); color: light-dark(#b45309, #fcd34d); }
+.clear-pill { background: light-dark(#dcfce7, #14532d); color: light-dark(#15803d, #86efac); }
+.overdue {
+  margin-left: 8px;
+  padding: 2px 8px;
+  font: var(--mat-sys-label-small);
+  background: light-dark(#fee2e2, #5b1a1a);
+  color: light-dark(#b91c1c, #fca5a5);
+}

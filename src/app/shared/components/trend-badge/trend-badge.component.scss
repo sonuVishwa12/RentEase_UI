@@ -1,0 +1,10 @@
+:host { display: inline-block; }
+.badge {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px 2px 6px;
+  border-radius: 999px; font: var(--mat-sys-label-medium); font-weight: 600;
+  background: var(--bg); color: var(--fg);
+}
+mat-icon { width: 18px; height: 18px; font-size: 18px; }
+.good { --fg: light-dark(#15803d, #86efac); --bg: light-dark(#dcfce7, #14532d); }
+.bad  { --fg: light-dark(#b91c1c, #fca5a5); --bg: light-dark(#fee2e2, #5b1a1a); }
+.flat { --fg: var(--mat-sys-on-surface-variant); --bg: var(--mat-sys-surface-container-highest); }

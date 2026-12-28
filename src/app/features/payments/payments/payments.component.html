@@ -1,0 +1,140 @@
+<app-page-header title="Payments" subtitle="Manage monthly rent, electricity, water and deposit records">
+  <button mat-flat-button type="button" [disabled]="!selectedTenant()" (click)="openAdd()">
+    <mat-icon>add</mat-icon> Add payment
+  </button>
+</app-page-header>
+
+<mat-card class="filter-card">
+  <div class="filter-head">
+    <mat-icon>tune</mat-icon>
+    <span>Filter payments</span>
+  </div>
+  <div class="filters-grid">
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>Building</mat-label>
+      <mat-select [value]="selectedBuilding()" (selectionChange)="onBuilding($event.value)">
+        <mat-option [value]="null">All buildings</mat-option>
+        @for (b of buildings(); track b.id) {
+          <mat-option [value]="b.id">{{ b.name }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>Room</mat-label>
+      <mat-select [value]="selectedRoom()" (selectionChange)="onRoom($event.value)">
+        <mat-option [value]="null">All rooms</mat-option>
+        @for (r of rooms(); track r.id) {
+          <mat-option [value]="r.id">Room {{ r.roomNumber }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>Tenant</mat-label>
+      <mat-select [value]="selectedTenant()" (selectionChange)="onTenant($event.value)">
+        @if (filteredCurrent().length) {
+          <mat-optgroup label="Current tenants">
+            @for (t of filteredCurrent(); track t.id) {
+              <mat-option [value]="t.id">{{ t.name }}</mat-option>
+            }
+          </mat-optgroup>
+        }
+        @if (filteredFormer().length) {
+          <mat-optgroup label="Moved out">
+            @for (t of filteredFormer(); track t.id) {
+              <mat-option [value]="t.id">{{ t.name }}</mat-option>
+            }
+          </mat-optgroup>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>Status</mat-label>
+      <mat-select [value]="statusFilter()" (selectionChange)="onStatus($event.value)">
+        <mat-option value="">All statuses</mat-option>
+        <mat-option value="PENDING">Pending</mat-option>
+        <mat-option value="PAID">Paid</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+</mat-card>
+
+@if (loading()) {
+  <mat-card class="mt"><mat-card-content><app-skeleton [lines]="5" /></mat-card-content></mat-card>
+} @else if (!selectedTenant()) {
+  <mat-card class="mt">
+    <app-empty-state title="No tenants yet" icon="groups" message="Add a tenant first, then record their payments here." />
+  </mat-card>
+} @else if (groups().length === 0) {
+  <mat-card class="mt">
+    <app-empty-state title="No payments found" icon="payments" message="Add the first payment for this tenant." />
+  </mat-card>
+} @else {
+  <div class="groups">
+    @for (g of groups(); track g.type) {
+      <mat-card class="group-card" [class]="g.tone">
+        <div class="group-head">
+          <div class="group-title">
+            <span class="icon-circle"><mat-icon>{{ g.icon }}</mat-icon></span>
+            <div>
+              <h2>{{ g.title }}</h2>
+              <small>{{ g.items.length }} {{ g.items.length === 1 ? 'record' : 'records' }}</small>
+            </div>
+          </div>
+          @if (g.pendingTotal > 0) {
+            <span class="due-pill">Pending: {{ money(g.pendingTotal) }}</span>
+          } @else {
+            <span class="clear-pill">All paid</span>
+          }
+        </div>
+
+        <div class="table-wrap">
+          <table mat-table [dataSource]="g.items" class="full-width stack-table">
+            <ng-container matColumnDef="month">
+              <th mat-header-cell *matHeaderCellDef>Month</th>
+              <td mat-cell *matCellDef="let p" data-label="Month"><strong>{{ p.billingMonth || 'One-time' }}</strong></td>
+            </ng-container>
+            <ng-container matColumnDef="amount">
+              <th mat-header-cell *matHeaderCellDef>Amount</th>
+              <td mat-cell *matCellDef="let p" data-label="Amount">{{ p.amount | currency: 'INR' : 'symbol' : '1.0-2' }}</td>
+            </ng-container>
+            <ng-container matColumnDef="due">
+              <th mat-header-cell *matHeaderCellDef>Due date</th>
+              <td mat-cell *matCellDef="let p" data-label="Due">
+                {{ p.dueDate | date: 'dd MMM yyyy' }}
+                @if (isOverdue(p)) { <span class="overdue">Overdue</span> }
+              </td>
+            </ng-container>
+            <ng-container matColumnDef="paidOn">
+              <th mat-header-cell *matHeaderCellDef>Paid on</th>
+              <td mat-cell *matCellDef="let p" data-label="Paid on">{{ p.paymentDate ? (p.paymentDate | date: 'dd MMM yyyy') : '—' }}</td>
+            </ng-container>
+            <ng-container matColumnDef="status">
+              <th mat-header-cell *matHeaderCellDef>Status</th>
+              <td mat-cell *matCellDef="let p" data-label="Status"><app-status-chip [value]="p.status" /></td>
+            </ng-container>
+            <ng-container matColumnDef="reference">
+              <th mat-header-cell *matHeaderCellDef>Reference</th>
+              <td mat-cell *matCellDef="let p" data-label="Reference">{{ p.referenceNumber || '—' }}</td>
+            </ng-container>
+            <ng-container matColumnDef="actions">
+              <th mat-header-cell *matHeaderCellDef></th>
+              <td mat-cell *matCellDef="let p" data-label="" class="right">
+                @if (p.status === 'PENDING') {
+                  <button mat-flat-button type="button" (click)="markPaid(p)">Mark paid</button>
+                  <button mat-icon-button class="btn-danger-text" type="button" (click)="remove(p)" aria-label="Delete payment">
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                }
+              </td>
+            </ng-container>
+            <tr mat-header-row *matHeaderRowDef="columns"></tr>
+            <tr mat-row *matRowDef="let row; columns: columns"></tr>
+          </table>
+        </div>
+      </mat-card>
+    }
+  </div>
+}

@@ -1,0 +1,10 @@
+<div class="empty">
+  @if (image()) {
+    <img class="art-img" [src]="image()" alt="" loading="lazy" />
+  } @else {
+    <mat-icon class="art" aria-hidden="true">{{ icon() }}</mat-icon>
+  }
+  <h3>{{ title() }}</h3>
+  @if (message()) { <p class="muted">{{ message() }}</p> }
+  <ng-content />
+</div>
